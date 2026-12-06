@@ -14,7 +14,7 @@
 
 Primary branch:
 
-    stella/backend-data
+    stella/frontend-fallback (current integrated baseline)
 
 Primary directories:
 
@@ -34,7 +34,7 @@ Primary directories:
 
 Primary branch:
 
-    tracy/ui-final (create from origin/stella/frontend-fallback)
+    tracy/ui-final (create from origin/main, then merge origin/stella/frontend-fallback)
 
 Primary directories:
 
@@ -55,6 +55,9 @@ The frontend uses the sample responses while the backend is unfinished. The back
 ## Current handoff status
 
 - Stella backend ready: commit `fc3bb8c` on `stella/backend-data`.
+- Stella full integration ready for Tracy review: commit `34e2242` on `stella/frontend-fallback`.
+- Tracy's collaborator invitation is pending; accept it before pushing.
+- Start and merge instructions: `docs/tracy-start-here.md`.
 - Shared handoff and field rules: `docs/team-handoff.md`.
 - Exact HTTP examples: `docs/api-contract.md`.
 - Angular development proxy: `proxy.conf.json`.

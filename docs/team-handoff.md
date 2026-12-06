@@ -6,10 +6,11 @@ This document contains only the shared information Stella and Tracy need to inte
 
 Use these files in this order when information differs:
 
-1. `docs/api-contract.md` — HTTP endpoints, request and response JSON, error codes.
-2. `client/src/app/models.ts` — TypeScript types used by the Angular app.
-3. `shared/contracts/*.json` — copyable request and response fixtures.
-4. `docs/team-handoff.md` — integration behavior and ownership boundaries.
+1. `docs/tracy-start-here.md` — current branch workflow and final UI scope.
+2. `docs/api-contract.md` — HTTP endpoints, request and response JSON, error codes.
+3. `client/src/app/models.ts` — TypeScript types used by the Angular app.
+4. `shared/contracts/*.json` — copyable request and response fixtures.
+5. `docs/team-handoff.md` — integration behavior and ownership boundaries.
 
 Current integrated branch: `stella/frontend-fallback`.
 
@@ -191,6 +192,8 @@ Before merging work, verify together:
 ## 10. Current handoff status
 
 - Backend implementation checkpoint: `fc3bb8c` on `stella/backend-data`.
-- Current full integration and branded frontend: `stella/frontend-fallback`.
+- Current full integration and branded frontend: commit `34e2242` on `stella/frontend-fallback`.
+- Tracy must accept the pending collaborator invitation, create `tracy/ui-final` from `origin/main`, and merge `origin/stella/frontend-fallback` before editing.
+- The exact start, verification, polish, and hand-back steps are in `docs/tracy-start-here.md`.
 - Contract fixtures, Angular proxy, Sample Trip fallback, persistence, and API services are already present.
 - Remaining final-submission inputs are tracked separately in the README and submission preflight; they do not change this contract.

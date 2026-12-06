@@ -97,6 +97,7 @@ Resources currently planned or consulted:
 - Reddit Data API Terms: https://redditinc.com/policies/data-api-terms
 - Project API contract: docs/api-contract.md
 - Team integration handoff: docs/team-handoff.md
+- Tracy start and branch synchronization guide: docs/tracy-start-here.md
 - AI prompt log: ai-log.md
 
 Representative development prompts are recorded as work happens in `ai-log.md`; no keys or private tokens are included.

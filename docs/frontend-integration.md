@@ -4,8 +4,9 @@ This guide contains frontend-specific setup details. The unified shared-field, p
 
 ## Available backend
 
-- Branch: `stella/backend-data`
-- Implementation commit: `fc3bb8c`
+- Integrated branch: `stella/frontend-fallback`
+- Required baseline commit: `34e2242`
+- Historical backend checkpoint: `fc3bb8c` on `stella/backend-data`
 - Server port: `3000`
 - Health check: `GET /api/health`
 - Contract: `docs/api-contract.md`
@@ -16,7 +17,7 @@ This guide contains frontend-specific setup details. The unified shared-field, p
 
 ## Local integration
 
-1. Merge `stella/backend-data` only after the frontend branch is clean.
+1. Follow `docs/tracy-start-here.md`: create `tracy/ui-final` from `origin/main`, then merge `origin/stella/frontend-fallback` before development.
 2. Copy or retain the root `proxy.conf.json`.
 3. Make Angular's development command use `ng serve --proxy-config proxy.conf.json`.
 4. Send requests to relative URLs such as `/api/itinerary`, never hard-code `http://localhost:3000` in Angular.
