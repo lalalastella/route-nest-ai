@@ -85,7 +85,7 @@ Status: accepted on the fallback branch
 
 Subtasks:
 
-- Apply one consistent road-journal design system across all pages.
+- Apply one consistent RouteNest brand system across all pages.
 - Use locally bundled Newsreader and Manrope fonts.
 - Support desktop, tablet, and phone layouts.
 - Add skip link, visible focus, route focus management, error-summary focus, and live status announcements.
@@ -136,9 +136,18 @@ Clean-copy evidence (2026-12-06):
 - Received HTTP 200 and expected content from `/api/health` on port 3000 and the Angular document on port 4200.
 - `npm audit --omit=dev` reported zero client production-dependency vulnerabilities.
 
+Stella responsibility revalidation (2026-12-06):
+
+- Re-ran all 15 backend tests: 15 passed, 0 failed.
+- Started the real Express process and received HTTP 200 from `GET /api/health`.
+- Called the live Open-Meteo chain for Seattle for December 7–9 and received HTTP 200 with three forecast days.
+- Sent a valid itinerary request without an API key and received the documented HTTP 503 `AI_NOT_CONFIGURED` envelope with `retryable: false`; health and weather remained available.
+- Rebuilt the Angular production client successfully at 364.80 kB raw / 94.49 kB estimated transfer.
+- The current complete automated suite contains 15 backend tests and 11 frontend tests. Live AI generation with a real OpenAI key remains optional and unverified because no key is stored locally; structured output, invalid-output retry, timeout, and endpoint behavior are covered by automated tests.
+
 ## Stage 7 — Submission materials
 
-Status: pending final integration
+Status: integrated product accepted; pending final team information and submission artifacts
 
 Subtasks:
 
