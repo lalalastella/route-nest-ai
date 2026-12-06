@@ -15,7 +15,7 @@
     <div class="planner-heading"><p class="eyebrow">Build your route</p><h2 id="planner-heading">Trip preferences</h2></div>
 
     @if (hasErrors || apiError) {
-      <div class="error-summary" #errorSummary tabindex="-1" role="alert" aria-labelledby="error-title">
+      <div class="error-summary" id="error-summary" tabindex="-1" role="alert" aria-labelledby="error-title">
         <h3 id="error-title">Review these details</h3>
         @if (apiError) {
           <p>{{ apiError.message }}</p>

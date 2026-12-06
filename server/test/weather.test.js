@@ -46,3 +46,16 @@ test('returns a not-found error for an unknown U.S. location', async () => {
     (error) => error.code === 'LOCATION_NOT_FOUND' && error.status === 404
   );
 });
+
+test('times out a weather request instead of hanging', async () => {
+  const fetchImpl = async (_url, options) => new Promise((_resolve, reject) => {
+    options.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+  });
+  await assert.rejects(
+    getWeather(
+      { city: 'Seattle', startDate: '2026-12-10', endDate: '2026-12-10' },
+      { fetchImpl, timeoutMs: 5 }
+    ),
+    (error) => error.code === 'WEATHER_UNAVAILABLE' && error.retryable === true
+  );
+});

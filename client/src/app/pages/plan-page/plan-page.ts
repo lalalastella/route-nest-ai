@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -16,7 +16,6 @@ export class PlanPage {
   private readonly api = inject(ApiService);
   private readonly storage = inject(StorageService);
   private readonly router = inject(Router);
-  @ViewChild('errorSummary') errorSummary?: ElementRef<HTMLElement>;
 
   readonly styleOptions: Array<{ value: TravelStyle; label: string }> = [
     { value: 'relaxed', label: 'Comfort & ease' }, { value: 'photography', label: 'Scenic photos' },
@@ -49,7 +48,7 @@ export class PlanPage {
     this.submitted = true;
     this.apiError = null;
     if (this.form.invalid || this.noStyleSelected) {
-      queueMicrotask(() => this.errorSummary?.nativeElement.focus());
+      this.focusErrorSummary();
       return;
     }
     const request = this.toRequest();
@@ -62,7 +61,7 @@ export class PlanPage {
       },
       error: (error: FriendlyApiError) => {
         this.apiError = error;
-        queueMicrotask(() => this.errorSummary?.nativeElement.focus());
+        this.focusErrorSummary();
       }
     });
   }
@@ -75,6 +74,10 @@ export class PlanPage {
   focusField(id: string, event: Event): void {
     event.preventDefault();
     document.getElementById(id)?.focus();
+  }
+
+  private focusErrorSummary(): void {
+    setTimeout(() => document.getElementById('error-summary')?.focus());
   }
 
   private toRequest(): ItineraryRequest {

@@ -13,12 +13,16 @@ function addUtcDays(dateString, days) {
   return date.toISOString().slice(0, 10);
 }
 
-async function fetchJson(url, fetchImpl) {
+async function fetchJson(url, fetchImpl, timeoutMs) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   let response;
   try {
-    response = await fetchImpl(url, { headers: { Accept: 'application/json' } });
+    response = await fetchImpl(url, { headers: { Accept: 'application/json' }, signal: controller.signal });
   } catch (error) {
     throw new AppError('WEATHER_UNAVAILABLE', 'Weather information is temporarily unavailable.', 503, true, error);
+  } finally {
+    clearTimeout(timeout);
   }
   if (!response.ok) throw new AppError('WEATHER_UNAVAILABLE', 'Weather information is temporarily unavailable.', 503, true);
   return response.json();
@@ -27,9 +31,10 @@ async function fetchJson(url, fetchImpl) {
 export async function getWeather({ city, startDate, endDate }, options = {}) {
   const fetchImpl = options.fetchImpl ?? fetch;
   const now = options.now ?? new Date();
+  const timeoutMs = options.timeoutMs ?? 10000;
   const geocodeUrl = new URL(GEOCODING_URL);
   geocodeUrl.search = new URLSearchParams({ name: city, count: '1', language: 'en', format: 'json', countryCode: 'US' });
-  const geocode = await fetchJson(geocodeUrl, fetchImpl);
+  const geocode = await fetchJson(geocodeUrl, fetchImpl, timeoutMs);
   const place = geocode?.results?.[0];
   if (!place) throw new AppError('LOCATION_NOT_FOUND', 'No matching U.S. destination was found.', 404, false);
 
@@ -50,7 +55,7 @@ export async function getWeather({ city, startDate, endDate }, options = {}) {
     daily: 'temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code',
     start_date: startDate, end_date: endDate, temperature_unit: 'fahrenheit', timezone: 'auto'
   });
-  const forecast = await fetchJson(forecastUrl, fetchImpl);
+  const forecast = await fetchJson(forecastUrl, fetchImpl, timeoutMs);
   const daily = forecast?.daily;
   if (!daily || !Array.isArray(daily.time)) throw new AppError('WEATHER_UNAVAILABLE', 'Weather information is temporarily unavailable.', 503, true);
 
