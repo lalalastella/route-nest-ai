@@ -38,7 +38,7 @@ Primary branch:
 
 Primary directories:
 
-    src/
+    client/src/
 
 ## Joint work
 
@@ -55,6 +55,7 @@ The frontend uses the sample responses while the backend is unfinished. The back
 ## Current handoff status
 
 - Stella backend ready: commit `fc3bb8c` on `stella/backend-data`.
-- Frontend integration guide: `docs/frontend-integration.md`.
+- Shared handoff and field rules: `docs/team-handoff.md`.
+- Exact HTTP examples: `docs/api-contract.md`.
 - Angular development proxy: `proxy.conf.json`.
 - Tracy can continue with fixtures even when no `OPENAI_API_KEY` is present.

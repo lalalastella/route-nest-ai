@@ -1,6 +1,6 @@
 # Frontend Integration Handoff
 
-This handoff lets the Angular frontend integrate with Stella's backend without changing the frozen contract or waiting for a meeting.
+This guide contains frontend-specific setup details. The unified shared-field, persistence, ownership, and change-handoff rules now live in `docs/team-handoff.md`. The exact HTTP examples remain authoritative in `docs/api-contract.md`.
 
 ## Available backend
 
@@ -9,6 +9,7 @@ This handoff lets the Angular frontend integrate with Stella's backend without c
 - Server port: `3000`
 - Health check: `GET /api/health`
 - Contract: `docs/api-contract.md`
+- Unified handoff: `docs/team-handoff.md`
 - Valid request fixture: `shared/contracts/sample-itinerary-request.json`
 - Itinerary fixture: `shared/contracts/sample-itinerary-response.json`
 - Weather fixture: `shared/contracts/sample-weather-response.json`

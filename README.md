@@ -67,7 +67,7 @@ Integrated fallback command:
 
 This starts the Express API on port 3000 and the Angular app on port 4200 from one terminal. The frontend development proxy forwards relative `/api` requests to Express.
 
-These exact commands were verified in a fresh `/private/tmp` export containing only Git-tracked files. The clean copy installed successfully, passed all 20 automated tests, completed the production build, returned HTTP 200 from ports 3000 and 4200, and reported zero production-dependency vulnerabilities in the Angular client.
+These exact commands were verified in a fresh `/private/tmp` export containing only Git-tracked files. The clean copy installed successfully, and the current suite passes all 26 automated tests (15 backend and 11 frontend). The production build completes successfully, the integrated app returns HTTP 200 from ports 3000 and 4200, and the Angular client reports zero production-dependency vulnerabilities.
 
 The backend can already be run and tested independently:
 
@@ -93,6 +93,7 @@ Resources currently planned or consulted:
 - Google Maps URLs documentation: https://developers.google.com/maps/documentation/urls/get-started
 - Reddit Data API Terms: https://redditinc.com/policies/data-api-terms
 - Project API contract: docs/api-contract.md
+- Team integration handoff: docs/team-handoff.md
 - AI prompt log: ai-log.md
 
 Representative development prompts are recorded as work happens in `ai-log.md`; no keys or private tokens are included.
