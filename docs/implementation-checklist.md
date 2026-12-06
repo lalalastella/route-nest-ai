@@ -143,7 +143,17 @@ Stella responsibility revalidation (2026-12-06):
 - Called the live Open-Meteo chain for Seattle for December 7–9 and received HTTP 200 with three forecast days.
 - Sent a valid itinerary request without an API key and received the documented HTTP 503 `AI_NOT_CONFIGURED` envelope with `retryable: false`; health and weather remained available.
 - Rebuilt the Angular production client successfully at 364.80 kB raw / 94.49 kB estimated transfer.
-- The current complete automated suite contains 15 backend tests and 11 frontend tests. Live AI generation with a real OpenAI key remains optional and unverified because no key is stored locally; structured output, invalid-output retry, timeout, and endpoint behavior are covered by automated tests.
+- The current complete automated suite contains 15 backend tests and 11 frontend tests. Structured output, invalid-output retry, timeout, and endpoint behavior are covered by automated tests.
+
+Live AI acceptance evidence (2026-12-06):
+
+- Stored the user-provided key only in Git-ignored `server/.env`; confirmed the file did not appear in Git status and never printed the key.
+- Sent a valid two-day Seattle request through the real OpenAI-backed endpoint and received HTTP 200 in 5.4 seconds.
+- Passed the returned data through the production `validateGeneratedItinerary` function: 2 consecutive dates, 2 lodging suggestions, 3 stops per day, attraction and restaurant categories every day, unique stop IDs, and a non-negative $110 activity estimate.
+- Submitted the same preferences through the Angular planner and reached `/itinerary/draft` with a second valid live itinerary.
+- Browser acceptance showed two itinerary days, six place cards, two lodging suggestions, a $125 estimate, destination-specific planning links, and two days of live weather.
+- Directly reopened `/itinerary/draft`; the generated itinerary and weather persisted from localStorage and the page focused its Seattle heading.
+- Browser console contained zero errors. The temporary response file was deleted after validation.
 
 ## Stage 7 — Submission materials
 
