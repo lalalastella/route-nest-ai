@@ -41,15 +41,20 @@ RouteNest AI is an AI-assisted U.S. travel planner. Users provide a destination,
 
 ### 1. What framework(s) did you use?
 
-Planned stack:
+Implemented backend and integration stack:
+
+- Node.js 20+ and Express 4 backend
+- Open-Meteo Geocoding and Forecast APIs
+- OpenAI Chat Completions structured JSON output for itinerary generation
+- Native Node test runner for validation, service, and HTTP integration tests
+- Angular development proxy configuration for relative `/api` requests
+
+Frontend target stack agreed in the team contract:
 
 - Angular frontend
-- Node.js and Express backend
-- Open-Meteo Geocoding and Forecast APIs
-- A GenAI API for structured itinerary generation
 - Browser localStorage for draft and saved-trip persistence
 
-TODO before submission: replace “planned” with the final verified stack and list important packages.
+TODO before submission: add the exact Angular version and final frontend package list after integration.
 
 ### 2. How can we run your app?
 
@@ -59,6 +64,15 @@ Planned command:
     npm start
 
 TODO before submission: test these instructions in a newly extracted copy of the final ZIP. Document required environment variables and any setup steps.
+
+The backend can already be run and tested independently:
+
+    cd server
+    npm install
+    npm test
+    npm start
+
+Copy `server/.env.example` to `server/.env` only when testing live AI generation. The server, health endpoint, weather endpoint, Sample Trip, and automated tests do not require an AI key.
 
 ### 3. How long, in hours, did it take you to complete this assignment?
 
@@ -70,6 +84,7 @@ Resources currently planned or consulted:
 
 - A5 starter repository: https://github.com/travislindenreid/a5
 - Open-Meteo documentation: https://open-meteo.com/en/docs
+- Open-Meteo Geocoding API documentation: https://open-meteo.com/en/docs/geocoding-api
 - Google Maps URLs documentation: https://developers.google.com/maps/documentation/urls/get-started
 - Reddit Data API Terms: https://redditinc.com/policies/data-api-terms
 - Project API contract: docs/api-contract.md
@@ -132,13 +147,13 @@ TODO after implementation: keep only verified working features.
 
 ### 11. What advanced feature did the app implement?
 
-Planned primary evidence:
+Implemented backend evidence:
 
-- A chained Open-Meteo workflow: geocode a U.S. city, then pass its coordinates and trip dates into the forecast API.
-- Complex trip JSON persistence, including preferences, itinerary days, stops, lodging suggestions, weather, and resource links.
-- Structured AI itinerary generation as an additional product feature.
+- The weather endpoint performs two parameterized API requests in sequence. It first searches the Open-Meteo Geocoding API with the user's destination and a U.S. country filter. It then passes the returned latitude and longitude, requested dates, Fahrenheit unit, daily variables, and automatic timezone into the Forecast API. This was verified with a live Seattle request returning three forecast days.
+- The AI endpoint requests strict structured JSON, enforces the selected 1–3 day length and pace limit, requires an attraction and restaurant every day, checks unique stop IDs, dates, times, durations, and non-negative cost estimates, and retries one malformed or invalid result.
+- The implementation has 14 passing automated tests covering validation, AI retry behavior, common error envelopes, weather chaining, out-of-window forecasts, and Express routes.
 
-TODO after implementation: write the final paragraph using only tested behavior and explain how it meaningfully improves the user experience.
+Complex local trip persistence remains part of the frozen frontend contract and must be verified after Angular integration. The primary Advanced Feature evidence does not depend on an AI key or browser storage because the Open-Meteo chain is directly runnable without credentials.
 
 ### Part 4: Design & Accessibility
 
