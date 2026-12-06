@@ -58,12 +58,15 @@ TODO before submission: add the exact Angular version and final frontend package
 
 ### 2. How can we run your app?
 
-Planned command:
+Integrated fallback command:
 
     npm install
+    npm run install:all
     npm start
 
-TODO before submission: test these instructions in a newly extracted copy of the final ZIP. Document required environment variables and any setup steps.
+This starts the Express API on port 3000 and the Angular app on port 4200 from one terminal. The frontend development proxy forwards relative `/api` requests to Express.
+
+TODO before submission: repeat these instructions in a newly extracted copy of the final ZIP and record the clean-run result.
 
 The backend can already be run and tested independently:
 

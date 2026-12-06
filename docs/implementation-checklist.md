@@ -1,0 +1,134 @@
+# RouteNest AI — Subtasks, Tests, and Acceptance Gates
+
+Every stage must meet its exit gate before the next stage is considered accepted. A passing build alone is not final acceptance.
+
+## Stage 1 — Frozen data contract and backend
+
+Owner: Stella  
+Status: accepted on `stella/backend-data`
+
+Subtasks:
+
+- Validate all seven form fields.
+- Generate strict structured itinerary JSON with a 45-second timeout and one validation retry.
+- Chain Open-Meteo geocoding into forecast using returned coordinates.
+- Return stable success and error envelopes.
+- Provide a valid three-day Sample Trip.
+
+Tests and exit gate:
+
+- `cd server && npm test` passes all 14 tests.
+- Live Seattle weather call returns three forecast days.
+- Sample request and response pass the backend validator.
+- Missing AI key returns `AI_NOT_CONFIGURED` without breaking health or weather.
+
+## Stage 2 — Three-page Angular workflow
+
+Owner: Tracy primary; Stella fallback on `codex/frontend-fallback`  
+Status: fallback implementation complete; browser acceptance pending
+
+Subtasks:
+
+- Plan Trip, Itinerary, and Saved Trips routes.
+- Reusable AppHeader, PlaceCard, TripDay, WeatherCard, ResourceLinks, and StateMessage.
+- Seven-field form with AI generation and Sample Trip fallback.
+- Empty, loading, error, and success states.
+
+Tests and exit gate:
+
+- Angular production build passes.
+- Direct navigation to all three routes works.
+- Invalid form shows actionable errors and preserves entered values.
+- Sample Trip reaches `/itinerary/draft` without an AI key.
+
+## Stage 3 — Persistence and editing
+
+Status: fallback implementation complete; browser acceptance pending
+
+Subtasks:
+
+- Write draft before routing to the itinerary.
+- Restore `/itinerary/:id` after refresh.
+- Save a draft as a permanent trip.
+- Reopen and delete saved trips.
+- Remove stops and recalculate visible costs and Maps route.
+
+Tests and exit gate:
+
+- Storage unit tests pass.
+- Refreshing draft and saved itinerary pages does not produce a blank screen.
+- Deleting one stop changes the activity total and removes it from the Maps URL.
+- Deleting one saved trip does not delete another.
+
+## Stage 4 — Weather, maps, and resource links
+
+Status: implemented; browser acceptance pending
+
+Subtasks:
+
+- Load weather without blocking itinerary rendering.
+- Treat an out-of-range forecast as a normal unavailable state.
+- Generate driving/walking Maps URLs with stops; transit falls back to origin/destination.
+- Link to flights, hotels, Google Maps, and Reddit research.
+
+Tests and exit gate:
+
+- Weather success, unavailable, and failure UI are understandable.
+- External links open in a new tab with `noopener noreferrer`.
+- All dynamic URLs contain the destination.
+- The UI clearly says booking and prices are confirmed externally.
+
+## Stage 5 — Styling, responsive design, and accessibility
+
+Status: implementation complete; visual and keyboard acceptance pending
+
+Subtasks:
+
+- Apply one consistent road-journal design system across all pages.
+- Use locally bundled Newsreader and Manrope fonts.
+- Support desktop, tablet, and phone layouts.
+- Add skip link, visible focus, route focus management, error-summary focus, and live status announcements.
+- Respect reduced-motion preferences.
+
+Tests and exit gate:
+
+- Browser screenshots inspected at desktop, tablet, and phone widths.
+- Complete Plan → Sample → Save → Delete Stop → Saved Trips flow works by keyboard.
+- Each route has one focusable `h1`, labeled controls, semantic buttons/links, and no horizontal overflow.
+- Text and controls remain readable at 200% browser zoom.
+
+## Stage 6 — Integrated regression and one-command run
+
+Status: pending
+
+Subtasks:
+
+- Start frontend and backend together with `npm start`.
+- Run all server and client tests from the root.
+- Build the production frontend.
+- Check browser console for runtime errors.
+
+Tests and exit gate:
+
+- `npm test` passes.
+- `npm run build` passes.
+- `npm start` exposes health at port 3000 and the app at port 4200.
+- Sample flow works with no `.env`; live weather works; missing AI key has a recoverable message.
+
+## Stage 7 — Submission materials
+
+Status: pending final integration
+
+Subtasks:
+
+- Remove all README TODOs using verified evidence.
+- Add authors, emails, hours, consultations, self-assessment, resources, AI log examples, and demo timestamps.
+- Make `readme.txt` identical to `README.md`.
+- Record `demo.mp4` and verify playback and size.
+- Produce a clean ZIP without secrets, dependencies, caches, or build output.
+
+Tests and exit gate:
+
+- A clean extracted copy installs, tests, builds, and starts using README instructions.
+- ZIP inventory contains every required deliverable and none of the excluded directories/files.
+- Canvas receives an initial safety submission before final polish, then the verified final ZIP.
