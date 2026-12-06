@@ -77,6 +77,7 @@ Tests and exit gate:
 - External links open in a new tab with `noopener noreferrer`.
 - All dynamic URLs contain the destination.
 - The UI clearly says booking and prices are confirmed externally.
+- Automated tests verify destination-specific links, driving waypoints, transit waypoint fallback, success-envelope unwrapping, retryable API errors, and weather query parameters.
 
 ## Stage 5 — Styling, responsive design, and accessibility
 

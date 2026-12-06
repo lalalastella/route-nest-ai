@@ -157,7 +157,7 @@ Implemented backend evidence:
 
 - The weather endpoint performs two parameterized API requests in sequence. It first searches the Open-Meteo Geocoding API with the user's destination and a U.S. country filter. It then passes the returned latitude and longitude, requested dates, Fahrenheit unit, daily variables, and automatic timezone into the Forecast API. This was verified with a live Seattle request returning three forecast days.
 - The AI endpoint requests strict structured JSON, enforces the selected 1–3 day length and pace limit, requires an attraction and restaurant every day, checks unique stop IDs, dates, times, durations, and non-negative cost estimates, and retries one malformed or invalid result.
-- The backend has 15 passing automated tests covering validation, AI retry behavior, common error envelopes, weather chaining, timeouts, out-of-window forecasts, and Express routes. Five frontend tests cover the application shell and local persistence.
+- The backend has 15 passing automated tests covering validation, AI retry behavior, common error envelopes, weather chaining, timeouts, out-of-window forecasts, and Express routes. Eleven frontend tests cover the application shell, local persistence, API contract handling, weather parameters, and dynamic external URLs.
 
 Complex local trip persistence is also implemented and browser-verified for drafts, saved routes, refresh recovery, edits, and deletion. The primary Advanced Feature evidence does not depend on an AI key or browser storage because the Open-Meteo chain is directly runnable without credentials.
 
