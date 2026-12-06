@@ -1,0 +1,53 @@
+# RouteNest AI Team Ownership
+
+## Stella — Backend / Data / Integration
+
+- Express server
+- POST /api/itinerary
+- GET /api/weather
+- AI prompt and structured output
+- Validation, timeout, retry, and error envelopes
+- Open-Meteo geocoding and forecast chaining
+- Contract samples and backend tests
+- Root start script, proxy support, and final integration
+- Technical and Advanced Feature README sections
+
+Primary branch:
+
+    stella/backend-data
+
+Primary directories:
+
+    server/
+    shared/contracts/
+    docs/api-contract.md
+
+## Tracy — Angular Frontend / UX
+
+- Angular routes and the seven-field form
+- Itinerary, PlaceCard, TripDay, and lodging UI
+- localStorage, draft, Saved Trips, and Delete Stop
+- Cost totals and Google Maps URLs
+- Booking and guide links
+- Styling, responsive design, and accessibility
+- UI and Design README sections
+
+Primary branch:
+
+    tracy/angular-frontend
+
+Primary directories:
+
+    src/
+
+## Joint work
+
+- Contract freeze
+- One API integration session
+- Cross-testing
+- README final review
+- Demo, ZIP, and Canvas submission
+
+## Working rule
+
+The frontend uses the sample responses while the backend is unfinished. The backend uses curl or test scripts while the frontend is unfinished. Both sides integrate only after their independent acceptance checks pass.

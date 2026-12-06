@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "data": {
+    "destination": "Seattle, Washington",
+    "summary": "A relaxed three-day food and photography trip.",
+    "lodgingSuggestions": [
+      {
+        "name": "Downtown Seattle hotel area",
+        "neighborhood": "Downtown Seattle",
+        "costLevel": "$$",
+        "reason": "Close to several planned stops."
+      }
+    ],
+    "days": [
+      {
+        "day": 1,
+        "date": "2026-12-10",
+        "walkingMilesEstimate": 2.5,
+        "stops": [
+          {
+            "id": "day1-stop1",
+            "name": "Pike Place Market",
+            "category": "attraction",
+            "startTime": "09:30",
+            "durationMinutes": 90,
+            "estimatedCostUSD": 0,
+            "reason": "Matches the food and photography preferences."
+          },
+          {
+            "id": "day1-stop2",
+            "name": "Local seafood restaurant",
+            "category": "restaurant",
+            "startTime": "12:00",
+            "durationMinutes": 75,
+            "estimatedCostUSD": 35,
+            "reason": "Matches the food-focused preference."
+          }
+        ]
+      }
+    ]
+  }
+}
