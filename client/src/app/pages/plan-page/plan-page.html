@@ -1,0 +1,74 @@
+<main id="main-content" class="plan-shell">
+  <section class="plan-intro" aria-labelledby="plan-title">
+    <p class="coordinate-label">USA · ROUTE 01–03 DAYS</p>
+    <h1 id="plan-title" tabindex="-1">A trip that moves<br><em>at your pace.</em></h1>
+    <p class="lede">Tell RouteNest what matters—good meals, an easy rhythm, or the view worth carrying a camera for. Get a practical route you can still make your own.</p>
+    <div class="route-preview" aria-hidden="true">
+      <span>START</span><i></i><span>STAY CURIOUS</span><i></i><span>ARRIVE</span>
+    </div>
+    <div class="promise-list">
+      <span><b>01</b> 1–3 day routes</span><span><b>02</b> Real weather context</span><span><b>03</b> Editable, saved locally</span>
+    </div>
+  </section>
+
+  <section class="planner-card" aria-labelledby="planner-heading">
+    <div class="planner-heading"><p class="eyebrow">Build your route</p><h2 id="planner-heading">Trip preferences</h2></div>
+
+    @if (hasErrors || apiError) {
+      <div class="error-summary" #errorSummary tabindex="-1" role="alert" aria-labelledby="error-title">
+        <h3 id="error-title">Review these details</h3>
+        @if (apiError) {
+          <p>{{ apiError.message }}</p>
+          @if (apiError.retryable) { <button type="button" class="text-button" (click)="submit()">Retry generation</button> }
+        } @else {
+          <ul>
+            @if (form.controls.destination.invalid) { <li><a href="#destination" (click)="focusField('destination', $event)">Enter a destination.</a></li> }
+            @if (form.controls.startDate.invalid) { <li><a href="#startDate" (click)="focusField('startDate', $event)">Choose a start date.</a></li> }
+            @if (noStyleSelected) { <li><a href="#styles-group" (click)="focusField('styles-group', $event)">Choose at least one trip style.</a></li> }
+          </ul>
+        }
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field full">
+        <label for="destination">Where are you going?</label>
+        <input id="destination" formControlName="destination" autocomplete="address-level2" placeholder="Seattle, Washington" [attr.aria-invalid]="submitted && form.controls.destination.invalid" />
+        <small>U.S. cities and regions work best.</small>
+      </div>
+
+      <div class="field-grid three">
+        <div class="field"><label for="startDate">Start date</label><input id="startDate" type="date" formControlName="startDate" [min]="minDate" /></div>
+        <div class="field"><label for="days">Trip length</label><select id="days" formControlName="days"><option [ngValue]="1">1 day</option><option [ngValue]="2">2 days</option><option [ngValue]="3">3 days</option></select></div>
+        <div class="field"><label for="budget">Budget</label><select id="budget" formControlName="budgetLevel"><option value="low">Value</option><option value="medium">Comfort</option><option value="high">Treat yourself</option></select></div>
+      </div>
+
+      <fieldset id="styles-group" formGroupName="styles" tabindex="-1" [attr.aria-describedby]="noStyleSelected && submitted ? 'styles-error' : null">
+        <legend>What should lead the trip?</legend>
+        <div class="choice-grid">
+          @for (option of styleOptions; track option.value) {
+            <label class="choice"><input type="checkbox" [formControlName]="option.value" /><span>{{ option.label }}</span></label>
+          }
+        </div>
+        @if (noStyleSelected && submitted) { <small class="field-error" id="styles-error">Choose at least one.</small> }
+      </fieldset>
+
+      <div class="field-grid two">
+        <fieldset class="segmented"><legend>Daily pace</legend>
+          <div class="segment-options">
+            @for (item of [['light','Light'],['moderate','Moderate'],['active','Active']]; track item[0]) {
+              <label><input type="radio" formControlName="pace" [value]="item[0]" /><span>{{ item[1] }}</span></label>
+            }
+          </div><small>Controls the number of daily activities.</small>
+        </fieldset>
+        <div class="field"><label for="transportation">Getting around</label><select id="transportation" formControlName="transportation"><option value="driving">Drive</option><option value="walking">Walk</option><option value="transit">Public transit</option></select><small>Used for your Google Maps route.</small></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary-button" type="submit" [disabled]="loading">{{ loading ? 'Building your route…' : 'Build my itinerary' }}</button>
+        <button class="secondary-button" type="button" (click)="loadSample()">Explore sample trip</button>
+      </div>
+      <p class="form-note" aria-live="polite">{{ loading ? 'Generating a structured itinerary. This may take up to 45 seconds.' : 'No account needed. Saved trips stay in this browser.' }}</p>
+    </form>
+  </section>
+</main>

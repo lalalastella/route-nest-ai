@@ -1,0 +1,24 @@
+<main id="main-content" class="page-shell saved-shell">
+  <section class="page-heading">
+    <p class="coordinate-label">LOCAL TRIP ARCHIVE</p>
+    <h1 tabindex="-1">Saved routes</h1>
+    <p>Trips are stored only in this browser. Open one to review the plan or adjust its stops.</p>
+  </section>
+  <p class="sr-only" aria-live="polite">{{ status }}</p>
+  @if (!trips.length) {
+    <app-state-message title="No saved routes yet" message="Build a trip, review the itinerary, then save it here for the road." kind="empty" />
+    <div class="center-actions"><a class="primary-button" routerLink="/plan">Plan your first trip</a></div>
+  } @else {
+    <div class="saved-grid">
+      @for (trip of trips; track trip.id) {
+        <article class="saved-card">
+          <div class="saved-card-top"><span>{{ trip.days.length }} DAYS</span><span>{{ trip.source === 'ai' ? 'AI ROUTE' : 'SAMPLE' }}</span></div>
+          <h2>{{ trip.destination }}</h2>
+          <p>{{ trip.days[0].date | date:'MMM d':'UTC' }} – {{ trip.days.at(-1)!.date | date:'MMM d, y':'UTC' }}</p>
+          <p class="saved-summary">{{ trip.summary }}</p>
+          <div class="saved-actions"><a class="primary-button small" [routerLink]="['/itinerary', trip.id]">Open trip</a><button type="button" class="text-button danger" (click)="deleteTrip(trip.id, trip.destination)">Delete</button></div>
+        </article>
+      }
+    </div>
+  }
+</main>

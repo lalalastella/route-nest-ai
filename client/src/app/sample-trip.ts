@@ -1,0 +1,36 @@
+import { ItineraryRequest, StoredTrip } from './models';
+
+export const SAMPLE_REQUEST: ItineraryRequest = {
+  destination: 'Seattle, Washington', startDate: '2026-12-10', days: 3,
+  styles: ['relaxed', 'photography', 'food'], budgetLevel: 'medium', pace: 'light', transportation: 'driving'
+};
+
+export function createSampleTrip(): StoredTrip {
+  const now = new Date().toISOString();
+  return {
+    id: 'draft', createdAt: now, updatedAt: now, source: 'sample', preferences: SAMPLE_REQUEST,
+    destination: 'Seattle, Washington',
+    summary: 'A relaxed three-day Seattle route built around waterfront views, local food, and easy photo stops.',
+    lodgingSuggestions: [
+      { name: 'Downtown hotel area', neighborhood: 'Downtown Seattle', costLevel: '$$', reason: 'Close to Pike Place Market and central transit.' },
+      { name: 'Lower Queen Anne hotel area', neighborhood: 'Uptown', costLevel: '$$', reason: 'Convenient for Seattle Center and waterfront stops.' }
+    ],
+    days: [
+      { day: 1, date: '2026-12-10', walkingMilesEstimate: 2.5, stops: [
+        { id: 'day1-stop1', name: 'Pike Place Market', category: 'attraction', startTime: '09:30', durationMinutes: 90, estimatedCostUSD: 0, reason: 'A lively start for food browsing and candid photos.' },
+        { id: 'day1-stop2', name: 'Pike Place Chowder', category: 'restaurant', startTime: '12:00', durationMinutes: 75, estimatedCostUSD: 35, reason: 'A popular casual lunch inside the market area.' },
+        { id: 'day1-stop3', name: 'Olympic Sculpture Park', category: 'attraction', startTime: '14:30', durationMinutes: 90, estimatedCostUSD: 0, reason: 'Waterfront views with an easy, scenic walk.' }
+      ]},
+      { day: 2, date: '2026-12-11', walkingMilesEstimate: 2.2, stops: [
+        { id: 'day2-stop1', name: 'Chihuly Garden and Glass', category: 'attraction', startTime: '10:00', durationMinutes: 90, estimatedCostUSD: 35, reason: 'Colorful indoor exhibits for a relaxed photo morning.' },
+        { id: 'day2-stop2', name: 'Tilikum Place Cafe', category: 'restaurant', startTime: '12:15', durationMinutes: 75, estimatedCostUSD: 30, reason: 'A neighborhood lunch close to Seattle Center.' },
+        { id: 'day2-stop3', name: 'Kerry Park', category: 'attraction', startTime: '15:00', durationMinutes: 60, estimatedCostUSD: 0, reason: 'A classic skyline viewpoint requiring little walking.' }
+      ]},
+      { day: 3, date: '2026-12-12', walkingMilesEstimate: 2.4, stops: [
+        { id: 'day3-stop1', name: 'Museum of Pop Culture', category: 'attraction', startTime: '10:00', durationMinutes: 120, estimatedCostUSD: 35, reason: 'An indoor cultural stop in a photogenic building.' },
+        { id: 'day3-stop2', name: 'Serious Pie Downtown', category: 'restaurant', startTime: '12:45', durationMinutes: 75, estimatedCostUSD: 28, reason: 'A central lunch that fits the moderate budget.' },
+        { id: 'day3-stop3', name: 'Seattle Central Library', category: 'attraction', startTime: '15:00', durationMinutes: 75, estimatedCostUSD: 0, reason: 'Striking architecture and a calm final stop.' }
+      ]}
+    ]
+  };
+}
