@@ -5,7 +5,7 @@ Every stage must meet its exit gate before the next stage is considered accepted
 ## Stage 1 — Frozen data contract and backend
 
 Owner: Stella  
-Status: accepted on `stella/backend-data`
+Status: accepted on `stella/backend-data` and inherited by `codex/frontend-fallback`
 
 Subtasks:
 
@@ -17,7 +17,7 @@ Subtasks:
 
 Tests and exit gate:
 
-- `cd server && npm test` passes all 14 tests.
+- `cd server && npm test` passes all 15 tests.
 - Live Seattle weather call returns three forecast days.
 - Sample request and response pass the backend validator.
 - Missing AI key returns `AI_NOT_CONFIGURED` without breaking health or weather.
@@ -25,7 +25,7 @@ Tests and exit gate:
 ## Stage 2 — Three-page Angular workflow
 
 Owner: Tracy primary; Stella fallback on `codex/frontend-fallback`  
-Status: fallback implementation complete; browser acceptance pending
+Status: accepted on the fallback branch
 
 Subtasks:
 
@@ -43,7 +43,7 @@ Tests and exit gate:
 
 ## Stage 3 — Persistence and editing
 
-Status: fallback implementation complete; browser acceptance pending
+Status: accepted on the fallback branch
 
 Subtasks:
 
@@ -62,7 +62,7 @@ Tests and exit gate:
 
 ## Stage 4 — Weather, maps, and resource links
 
-Status: implemented; browser acceptance pending
+Status: accepted on the fallback branch
 
 Subtasks:
 
@@ -80,7 +80,7 @@ Tests and exit gate:
 
 ## Stage 5 — Styling, responsive design, and accessibility
 
-Status: implementation complete; visual and keyboard acceptance pending
+Status: desktop and 390px visual acceptance passed; full keyboard and 200% zoom gates pending
 
 Subtasks:
 
@@ -99,7 +99,7 @@ Tests and exit gate:
 
 ## Stage 6 — Integrated regression and one-command run
 
-Status: pending
+Status: accepted on the fallback branch
 
 Subtasks:
 

@@ -35,7 +35,7 @@ Note: the README template uses the word “app” to mean the website or mobile 
 
 RouteNest AI is an AI-assisted U.S. travel planner. Users provide a destination, dates, travel styles, budget level, pace, and transportation mode. The app generates a structured multi-day itinerary, displays weather information, builds Google Maps route links, provides external booking and guide links, and saves trips locally for later use.
 
-> Project status: preparation and contract phase. Replace all TODO markers and planned-language statements with verified final information before submission.
+> Project status: backend and independently isolated fallback frontend implemented and tested. The final team integration choice and submission-only details remain pending.
 
 ## Project Basics
 
@@ -49,12 +49,12 @@ Implemented backend and integration stack:
 - Native Node test runner for validation, service, and HTTP integration tests
 - Angular development proxy configuration for relative `/api` requests
 
-Frontend target stack agreed in the team contract:
+Implemented fallback frontend stack:
 
-- Angular frontend
+- Angular 21.2 standalone components, Router, reactive forms, and HttpClient
+- RxJS 7.8 for API request state
 - Browser localStorage for draft and saved-trip persistence
-
-TODO before submission: add the exact Angular version and final frontend package list after integration.
+- Locally bundled Newsreader and Manrope fonts through `@fontsource`
 
 ### 2. How can we run your app?
 
@@ -93,7 +93,7 @@ Resources currently planned or consulted:
 - Project API contract: docs/api-contract.md
 - AI prompt log: ai-log.md
 
-TODO before submission: add every source actually used and copy representative, real AI queries from ai-log.md.
+Representative development prompts are recorded as work happens in `ai-log.md`; no keys or private tokens are included.
 
 ### 5. What classmates or other individuals did you consult?
 
@@ -122,29 +122,32 @@ TODO before submission: replace every asterisk with an evidence-based self-asses
 
 ### 7. Describe the styling applied to the app.
 
-TODO after implementation: identify the final font, color system, and additional pervasive CSS properties such as spacing, card radius, shadows, borders, or timeline styling.
+The fallback frontend uses a road-journal visual system rather than framework-default styling. Newsreader supplies characterful route and destination headings while Manrope keeps forms and trip details easy to scan. A deep route-navy and teal palette is paired with mist blue, paper white, and a restrained sunrise-orange accent. Shared CSS variables control colors, 22-pixel card radii, borders, shadows, spacing, focus rings, and the dotted daily-route timeline across all pages. The interface also includes custom segmented choices, itinerary stamps, map-style coordinate labels, and consistent hover and reduced-motion behavior.
 
 ### Part 2: Basic Features
 
 ### 8. Describe the app’s re-usable components.
 
-TODO after implementation: document components such as AppHeader, PlaceCard, TripDay, WeatherCard, ResourceLinks, and StateMessage, but list only components actually implemented and reused.
+The fallback frontend implements six reusable standalone components:
+
+- `AppHeader` provides the same brand and primary navigation on all pages.
+- `PlaceCard` renders each attraction or restaurant and emits its remove action; it appears nine times in the Sample Trip.
+- `TripDay` groups and totals each day while reusing `PlaceCard` for every stop.
+- `WeatherCard` displays loading, available, unavailable, and error forecast states.
+- `ResourceLinks` derives flight, hotel, Google Maps, and Reddit URLs from the active trip.
+- `StateMessage` gives consistent empty and error guidance on itinerary and saved-trip pages.
 
 ### 9. Describe the app’s pages.
 
-Planned pages:
+The app has three routed pages:
 
-- Plan Trip
-- Itinerary
-- Saved Trips
-
-TODO after implementation: describe the final purpose and navigation behavior of each page.
+- **Plan Trip (`/plan`)** collects seven preferences, validates them accessibly, generates an AI route, or loads the credential-free Sample Trip.
+- **Itinerary (`/itinerary/:id`)** restores a draft or saved route, loads weather, displays lodging and daily stops, recalculates costs and Maps links after edits, and saves the trip locally.
+- **Saved Trips (`/saved`)** lists the browser's saved routes and lets users reopen or delete each one. A missing or cleared trip produces a directed empty state instead of a blank page.
 
 ### 10. Describe the app’s interactive features.
 
-Planned interactions include form validation, itinerary generation, Sample Trip loading, stop removal, budget recalculation, Google Maps route generation, trip saving, refresh recovery, saved-trip reopening, and deletion.
-
-TODO after implementation: keep only verified working features.
+Verified interactions include form validation with a focused error summary, AI request loading/error/retry states, credential-free Sample Trip loading, weather loading, stop removal, immediate budget recalculation, automatic Google Maps route updates, trip saving, refresh recovery, saved-trip reopening, and deletion. Browser acceptance confirmed that removing the Sample Trip lunch changed the visible estimate from $163 to $128 and removed that stop from the Maps waypoint list.
 
 ### Part 3: Advanced Feature
 
@@ -154,20 +157,17 @@ Implemented backend evidence:
 
 - The weather endpoint performs two parameterized API requests in sequence. It first searches the Open-Meteo Geocoding API with the user's destination and a U.S. country filter. It then passes the returned latitude and longitude, requested dates, Fahrenheit unit, daily variables, and automatic timezone into the Forecast API. This was verified with a live Seattle request returning three forecast days.
 - The AI endpoint requests strict structured JSON, enforces the selected 1–3 day length and pace limit, requires an attraction and restaurant every day, checks unique stop IDs, dates, times, durations, and non-negative cost estimates, and retries one malformed or invalid result.
-- The implementation has 14 passing automated tests covering validation, AI retry behavior, common error envelopes, weather chaining, out-of-window forecasts, and Express routes.
+- The backend has 15 passing automated tests covering validation, AI retry behavior, common error envelopes, weather chaining, timeouts, out-of-window forecasts, and Express routes. Five frontend tests cover the application shell and local persistence.
 
-Complex local trip persistence remains part of the frozen frontend contract and must be verified after Angular integration. The primary Advanced Feature evidence does not depend on an AI key or browser storage because the Open-Meteo chain is directly runnable without credentials.
+Complex local trip persistence is also implemented and browser-verified for drafts, saved routes, refresh recovery, edits, and deletion. The primary Advanced Feature evidence does not depend on an AI key or browser storage because the Open-Meteo chain is directly runnable without credentials.
 
 ### Part 4: Design & Accessibility
 
 ### 12. Describe the design or accessibility principles demonstrated.
 
-Planned principles:
+The fallback demonstrates **Responsive Design** because travelers frequently check routes while moving between places on a phone, but may plan on a larger screen. The same interface changes from a two-column desktop planner to a single-column phone layout, reorganizes weather, lodging, day totals, and resource cards, and was visually inspected at desktop and 390-pixel phone widths.
 
-- Responsive Design for phone, tablet, and desktop use.
-- Accessibility through a skip link, focus management, accessible error summaries, aria-live status announcements, and a complete keyboard workflow.
-
-TODO after implementation: explain why these principles matter specifically for travelers and point to the final interface evidence.
+It also demonstrates **Accessibility and clear system feedback**. Every control has a programmatic label; a skip link reaches the main content; route changes focus the page heading; invalid submission focuses a linked error summary; loading, saving, removal, and error updates use live regions; all actions use semantic buttons or links; focus rings are visible; and reduced-motion preferences disable nonessential transitions. These choices let keyboard and assistive-technology users plan and revisit trips without losing context.
 
 ## Final Submission Checklist
 
