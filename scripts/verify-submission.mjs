@@ -49,12 +49,16 @@ const forbidden = tracked.filter((path) =>
 if (forbidden.length) failures.push(`Forbidden tracked paths:\n  ${forbidden.join('\n  ')}`);
 
 const branch = git('branch', '--show-current');
-if (!branch.startsWith('stella/')) failures.push(`Work branch must be Stella-owned; current branch is ${branch}.`);
+if (branch !== 'main' && !branch.startsWith('stella/')) failures.push(`Work branch must be main or Stella-owned; current branch is ${branch}.`);
 if (tracked.some((path) => path.includes('codex/frontend-fallback'))) failures.push('Obsolete codex branch text found in tracked path names.');
 
-const authors = new Set(git('log', 'origin/main..HEAD', '--format=%an <%ae>').split('\n').filter(Boolean));
-const expectedAuthor = 'Stella Jiang <lalalastella@users.noreply.github.com>';
-if ([...authors].some((author) => author !== expectedAuthor)) {
+const projectRange = git('cat-file', '-e', '569d408^{commit}') === '' ? '569d408..HEAD' : 'origin/main..HEAD';
+const authors = new Set(git('log', projectRange, '--format=%an <%ae>').split('\n').filter(Boolean));
+const allowedAuthors = new Set([
+  'Stella Jiang <lalalastella@users.noreply.github.com>',
+  'Stella Jiang <yuxuj10@uci.edu>'
+]);
+if ([...authors].some((author) => !allowedAuthors.has(author))) {
   failures.push(`Unexpected commit author(s): ${[...authors].join(', ')}`);
 }
 

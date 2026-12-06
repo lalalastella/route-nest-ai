@@ -35,7 +35,7 @@ Note: the README template uses the word “app” to mean the website or mobile 
 
 RouteNest AI is an AI-assisted U.S. travel planner. Users provide a destination, dates, travel styles, budget level, pace, and transportation mode. The app generates a structured multi-day itinerary, displays weather information, builds Google Maps route links, provides external booking and guide links, and saves trips locally for later use.
 
-> Project status: backend and independently isolated fallback frontend implemented and tested. The final team integration choice and submission-only details remain pending.
+> Project status: the integrated Angular and Express MVP is implemented and tested. Only final team details, demo recording, and submission packaging remain.
 
 ## Project Basics
 
@@ -49,7 +49,7 @@ Implemented backend and integration stack:
 - Native Node test runner for validation, service, and HTTP integration tests
 - Angular development proxy configuration for relative `/api` requests
 
-Implemented fallback frontend stack:
+Implemented frontend stack:
 
 - Angular 21.2 standalone components, Router, reactive forms, and HttpClient
 - RxJS 7.8 for API request state
@@ -58,7 +58,7 @@ Implemented fallback frontend stack:
 
 ### 2. How can we run your app?
 
-Integrated fallback command:
+Integrated start command:
 
     npm ci
     npm ci --prefix client
@@ -98,6 +98,15 @@ Resources currently planned or consulted:
 
 Representative development prompts are recorded as work happens in `ai-log.md`; no keys or private tokens are included.
 
+AI development tool used: OpenAI Codex. Representative prompts include:
+
+- “Review the IN4MATX 133 A5 requirements and create a rubric-aligned project plan for RouteNest AI.”
+- “Implement Stella's independent Express backend from the frozen RouteNest API contract, including request and generated-output validation, Open-Meteo chaining, AI timeout/retry behavior, and automated tests.”
+- “Create an isolated Angular frontend for RouteNest AI with three pages, accessible form errors and focus management, local trip persistence, editable itinerary cards, weather, maps, and external planning links.”
+- “Reference Apple Human Interface Guidelines and Stella's preference for calm, comfortable, scenic, food-aware planning; design the RouteNest logo and theme before applying a broader UI refresh.”
+
+Codex responses were used to draft and review code, tests, documentation, and the visual system. Stella verified the generated work through automated tests, clean-copy builds, and browser acceptance checks. The app itself optionally calls the OpenAI API to generate structured itineraries; Sample Trip remains available when no API key is configured.
+
 ### 5. What classmates or other individuals did you consult?
 
 - Stella Jiang and Tracy Chen discussed project scope, the frontend/backend API contract, feature ownership, rubric coverage, testing, and submission responsibilities.
@@ -124,13 +133,13 @@ This self-assessment is supported by the implemented evidence below and the stag
 
 ### 7. Describe the styling applied to the app.
 
-The fallback frontend uses a RouteNest brand system informed by Apple Human Interface Guidelines rather than framework-default styling or copied Apple components. The interface uses a familiar system-font stack for controls and body copy, with Newsreader reserved for destination and travel-display moments. Cloud neutral surfaces, Graphite text, Route Teal actions, and one restrained Waypoint orange accent make state and hierarchy consistent across all three pages. The custom Nested Route SVG mark combines nest-like route arcs with a warm destination point and also serves as the favicon. Shared CSS variables control 22-pixel card radii, quiet borders, low-opacity shadows, spacing, focus rings, the dotted itinerary timeline, and responsive stacking. Translucent material is reserved for the sticky navigation while content cards stay opaque and legible; hover and motion behavior respects reduced-motion preferences.
+The frontend uses a RouteNest brand system informed by Apple Human Interface Guidelines rather than framework-default styling or copied Apple components. The interface uses a familiar system-font stack for controls and body copy, with Newsreader reserved for destination and travel-display moments. Cloud neutral surfaces, Graphite text, Route Teal actions, and one restrained Waypoint orange accent make state and hierarchy consistent across all three pages. The custom Nested Route SVG mark combines nest-like route arcs with a warm destination point and also serves as the favicon. Shared CSS variables control 22-pixel card radii, quiet borders, low-opacity shadows, spacing, focus rings, the dotted itinerary timeline, and responsive stacking. Translucent material is reserved for the sticky navigation while content cards stay opaque and legible; hover and motion behavior respects reduced-motion preferences.
 
 ### Part 2: Basic Features
 
 ### 8. Describe the app’s re-usable components.
 
-The fallback frontend implements six reusable standalone components:
+The frontend implements six reusable standalone components:
 
 - `AppHeader` provides the same brand and primary navigation on all pages.
 - `PlaceCard` renders each attraction or restaurant and emits its remove action; it appears nine times in the Sample Trip.
@@ -167,24 +176,32 @@ Complex local trip persistence is also implemented and browser-verified for draf
 
 ### 12. Describe the design or accessibility principles demonstrated.
 
-The fallback demonstrates **Responsive Design** because travelers frequently check routes while moving between places on a phone, but may plan on a larger screen. The same interface changes from a two-column desktop planner to a single-column phone layout, reorganizes weather, lodging, day totals, and resource cards, and was visually inspected at desktop and 390-pixel phone widths.
+The app demonstrates **Responsive Design** because travelers frequently check routes while moving between places on a phone, but may plan on a larger screen. The same interface changes from a two-column desktop planner to a single-column phone layout, reorganizes weather, lodging, day totals, and resource cards, and was visually inspected at desktop and 390-pixel phone widths.
 
 It also demonstrates **Accessibility and clear system feedback**. Every control has a programmatic label; a skip link reaches the main content; route changes focus the page heading; invalid submission focuses a linked error summary; loading, saving, removal, and error updates use live regions; all actions use semantic buttons or links; focus rings are visible; and reduced-motion preferences disable nonessential transitions. These choices let keyboard and assistive-technology users plan and revisit trips without losing context.
 
 ## Final Submission Checklist
 
-- [ ] Replace every remaining TODO marker.
+- [ ] Replace every remaining placeholder.
 - [x] Add the exact Canvas group: A5 Group 7.
 - [ ] Add Tracy’s UCI email.
 - [x] Verify the framework and package list.
 - [x] Verify installation and start commands from a clean extraction.
 - [ ] Record actual development hours.
-- [ ] List every external resource and URL actually used.
-- [ ] Copy representative real prompts from ai-log.md.
+- [x] List every external resource and URL actually used.
+- [x] Copy representative real prompts from ai-log.md.
 - [x] Complete the consultation answer.
 - [x] Complete the rubric self-assessment.
 - [x] Replace planned descriptions with implemented evidence.
 - [ ] Add demo timestamps.
-- [ ] Make readme.txt identical to README.md.
+- [x] Make readme.txt identical to README.md using `npm run sync:readme`.
 - [ ] Confirm demo.mp4 is included and playable.
 - [ ] Confirm no API keys, .env files, node_modules, or .angular cache are in the ZIP.
+
+After the final team details and `demo.mp4` are present, create the submission with:
+
+    npm run sync:readme
+    npm run verify:submission
+    npm run package:submission
+
+The packaging command fails closed when a required artifact, README answer, safe branch, allowed author, or exclusion check is not satisfied. A passing run creates `RouteNest_AI_A5_Group7.zip` beside the repository, using only Git-tracked source files plus the required README copy and demo video.
