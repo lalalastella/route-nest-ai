@@ -21,7 +21,7 @@ import { PlaceCard } from '../place-card/place-card';
       </header>
       <div class="route-line">
         @for (stop of day.stops; track stop.id) {
-          <app-place-card [stop]="stop" (remove)="removeStop.emit($event)" />
+          <app-place-card [stop]="stop" [destination]="destination" (remove)="removeStop.emit($event)" />
         }
       </div>
     </section>
@@ -29,6 +29,7 @@ import { PlaceCard } from '../place-card/place-card';
 })
 export class TripDay {
   @Input({ required: true }) day!: ItineraryDay;
+  @Input({ required: true }) destination = '';
   @Output() removeStop = new EventEmitter<string>();
 
   get dayCost(): number { return this.day.stops.reduce((sum, stop) => sum + stop.estimatedCostUSD, 0); }

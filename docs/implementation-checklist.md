@@ -70,6 +70,7 @@ Subtasks:
 - Treat an out-of-range forecast as a normal unavailable state.
 - Generate driving/walking Maps URLs with stops; transit falls back to origin/destination.
 - Link to flights, hotels, Google Maps, and Reddit research.
+- Render a coordinate-driven OpenStreetMap preview and sourced place/hotel visuals without another API key.
 
 Tests and exit gate:
 
@@ -78,6 +79,16 @@ Tests and exit gate:
 - All dynamic URLs contain the destination.
 - The UI clearly says booking and prices are confirmed externally.
 - Automated tests verify destination-specific links, driving waypoints, transit waypoint fallback, success-envelope unwrapping, retryable API errors, and weather query parameters.
+- Visual API tests verify exact-title ranking, free-license filtering, irrelevant-result fallback, endpoint validation, destination query parameters, map bounds, markers, and async UI settlement.
+
+Visual acceptance evidence (2026-12-06):
+
+- Confirmed live OpenStreetMap tiles, Seattle marker, zoom controls, coordinate label, attribution, and Google Maps handoff.
+- Confirmed Wikipedia/Wikimedia images and visible source links for Pike Place Market, Pike Place Chowder, Olympic Sculpture Park, Chihuly Garden and Glass, Kerry Park, Museum of Pop Culture, Serious Pie, and The Edgewater Hotel.
+- Confirmed branded RouteNest fallbacks for unavailable or insufficiently relevant images, including one sample hotel, without breaking any itinerary content.
+- Browser testing exposed a zoneless Angular bug where completed weather and image requests stayed visually in loading state; added explicit change-detection notifications and a regression test.
+- Re-tested at 390×844: zero horizontal overflow, readable hotel imagery and fallback cards, and intact mobile hero/actions.
+- Browser console contained zero errors after all visual requests settled.
 
 ## Stage 5 — Styling, responsive design, and accessibility
 

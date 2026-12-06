@@ -1,8 +1,10 @@
 import { CurrencyPipe, UpperCasePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { ResourceLinks } from '../../components/resource-links/resource-links';
+import { MapPreview } from '../../components/map-preview/map-preview';
+import { PlaceVisual } from '../../components/place-visual/place-visual';
 import { StateMessage } from '../../components/state-message/state-message';
 import { TripDay } from '../../components/trip-day/trip-day';
 import { WeatherCard } from '../../components/weather-card/weather-card';
@@ -12,7 +14,7 @@ import { StorageService } from '../../services/storage.service';
 
 @Component({
   selector: 'app-itinerary-page',
-  imports: [CurrencyPipe, UpperCasePipe, RouterLink, ResourceLinks, StateMessage, TripDay, WeatherCard],
+  imports: [CurrencyPipe, UpperCasePipe, RouterLink, MapPreview, PlaceVisual, ResourceLinks, StateMessage, TripDay, WeatherCard],
   templateUrl: './itinerary-page.html'
 })
 export class ItineraryPage implements OnInit, OnDestroy {
@@ -20,6 +22,7 @@ export class ItineraryPage implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly storage = inject(StorageService);
   private readonly api = inject(ApiService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly destroy$ = new Subject<void>();
 
   trip: StoredTrip | null = null;
@@ -68,8 +71,13 @@ export class ItineraryPage implements OnInit, OnDestroy {
         this.trip = { ...this.trip, weather };
         this.storage.updateTrip(this.trip);
         this.weatherLoading = false;
+        this.changeDetector.markForCheck();
       },
-      error: () => { this.weatherError = 'Weather could not load right now. Your itinerary is unaffected.'; this.weatherLoading = false; }
+      error: () => {
+        this.weatherError = 'Weather could not load right now. Your itinerary is unaffected.';
+        this.weatherLoading = false;
+        this.changeDetector.markForCheck();
+      }
     });
   }
 }

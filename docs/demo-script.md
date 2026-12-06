@@ -18,7 +18,7 @@ Target length: 75–90 seconds. Record one continuous `demo.mp4` at 1080p or 720
 | 0:00–0:08 | Show the RouteNest planner and brand. | “RouteNest AI creates comfortable U.S. trips around scenery, food, budget, pace, and transportation.” |
 | 0:08–0:18 | Point out the seven preference controls and select one different option. | Proves meaningful user input and custom form styling. |
 | 0:18–0:24 | Select **Load Sample Trip**. | “The sample follows the same structured contract and keeps the app usable without an API key.” |
-| 0:24–0:38 | Show itinerary summary, lodging, weather, and repeated day/place cards. | Proves multiple reusable components and chained weather data. |
+| 0:24–0:38 | Show itinerary summary, weather, interactive destination map, hotel imagery, and repeated visual place cards. | Proves multiple reusable components, chained weather data, map coordinates, and sourced free-license imagery. |
 | 0:38–0:49 | Show planning links, then remove one stop. | Proves booking/guide/Maps links and editing. Point out that cost and route update immediately. |
 | 0:49–0:59 | Save the trip, refresh the page, then open **Saved Trips**. | Proves complex local persistence and multiple routed pages. |
 | 0:59–1:08 | Reopen the saved trip and briefly show delete/reopen controls. | Proves saved-trip interactivity and stable `/itinerary/:id` routing. |
@@ -42,7 +42,7 @@ Replace the final times with the actual video:
 ```text
 0:00 Planner, brand, and seven preferences
 0:18 Sample Trip generation
-0:24 Itinerary, lodging, weather, and reusable cards
+0:24 Itinerary, weather, map, lodging imagery, and reusable cards
 0:38 External resources, stop removal, cost, and Maps update
 0:49 Save, refresh persistence, and Saved Trips
 1:08 Responsive layout and keyboard accessibility

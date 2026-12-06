@@ -178,6 +178,44 @@ Weather error codes:
 | WEATHER_UNAVAILABLE | 503 | true |
 | INTERNAL_ERROR | 500 | true |
 
+## GET /api/place-image
+
+Example:
+
+    GET /api/place-image?query=Pike%20Place%20Market&destination=Seattle%2C%20Washington
+
+Available response:
+
+    {
+      "ok": true,
+      "data": {
+        "query": "Pike Place Market",
+        "imageStatus": "available",
+        "imageUrl": "https://thumb.wikimedia.org/...jpg",
+        "sourcePageUrl": "https://en.wikipedia.org/wiki/Pike_Place_Market",
+        "sourceTitle": "Pike Place Market",
+        "attribution": "Wikipedia / Wikimedia Commons"
+      }
+    }
+
+No relevant, freely licensed thumbnail or an upstream failure is a normal state:
+
+    {
+      "ok": true,
+      "data": {
+        "query": "Example Hotel",
+        "imageStatus": "unavailable"
+      }
+    }
+
+Rules:
+
+- `query` is required and 2–120 characters; `destination` is optional and up to 100 characters.
+- The backend asks Wikipedia PageImages for free-license thumbnails and ranks results against the requested place name.
+- The frontend links every loaded image to its Wikipedia source page.
+- `unavailable` renders a RouteNest visual fallback and must not block itinerary, weather, editing, or saving.
+- Image results are display-only and are not added to `StoredTrip` or localStorage.
+
 ## Contract change rule
 
 Neither teammate may rename or remove a field without agreement. A proposed change must list the old field, new field, reason, and required changes on both sides.

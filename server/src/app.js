@@ -2,7 +2,8 @@ import cors from 'cors';
 import express from 'express';
 import { generateItinerary } from './ai.js';
 import { errorEnvelope } from './errors.js';
-import { validateItineraryRequest, validateWeatherQuery } from './validation.js';
+import { getPlaceImage } from './place-image.js';
+import { validateItineraryRequest, validatePlaceImageQuery, validateWeatherQuery } from './validation.js';
 import { getWeather } from './weather.js';
 
 export function createApp(dependencies = {}) {
@@ -25,6 +26,14 @@ export function createApp(dependencies = {}) {
     try {
       const input = validateWeatherQuery(request.query);
       const data = await (dependencies.getWeather ?? getWeather)(input);
+      response.json({ ok: true, data });
+    } catch (error) { next(error); }
+  });
+
+  app.get('/api/place-image', async (request, response, next) => {
+    try {
+      const input = validatePlaceImageQuery(request.query);
+      const data = await (dependencies.getPlaceImage ?? getPlaceImage)(input);
       response.json({ ok: true, data });
     } catch (error) { next(error); }
   });

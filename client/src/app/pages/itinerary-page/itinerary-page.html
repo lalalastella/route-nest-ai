@@ -25,18 +25,23 @@
 
     <app-weather-card [weather]="trip.weather" [loading]="weatherLoading" [errorMessage]="weatherError" />
 
+    <app-map-preview [destination]="trip.destination" [weather]="trip.weather" [errorMessage]="weatherError" />
+
     <section class="lodging-panel" aria-labelledby="lodging-title">
       <div class="section-heading compact"><div><p class="eyebrow">Where to stay</p><h2 id="lodging-title">Suggested home bases</h2></div><small>Lodging is separate from daily activity costs.</small></div>
       <div class="lodging-grid">
         @for (lodging of trip.lodgingSuggestions; track lodging.name) {
-          <article><span class="cost-level">{{ lodging.costLevel }}</span><h3>{{ lodging.name }}</h3><p class="neighborhood">{{ lodging.neighborhood }}</p><p>{{ lodging.reason }}</p></article>
+          <article>
+            <app-place-visual [name]="lodging.name" [destination]="trip.destination" variant="lodging" />
+            <div class="lodging-copy"><span class="cost-level">{{ lodging.costLevel }}</span><h3>{{ lodging.name }}</h3><p class="neighborhood">{{ lodging.neighborhood }}</p><p>{{ lodging.reason }}</p></div>
+          </article>
         }
       </div>
     </section>
 
     <section class="days-section" aria-labelledby="route-title">
       <div class="section-heading"><div><p class="eyebrow">Your route</p><h2 id="route-title">Day by day</h2></div><p>Remove any stop to recalculate the route and activity estimate.</p></div>
-      @for (day of trip.days; track day.day) { <app-trip-day [day]="day" (removeStop)="removeStop($event)" /> }
+      @for (day of trip.days; track day.day) { <app-trip-day [day]="day" [destination]="trip.destination" (removeStop)="removeStop($event)" /> }
     </section>
 
     <app-resource-links [trip]="trip" />

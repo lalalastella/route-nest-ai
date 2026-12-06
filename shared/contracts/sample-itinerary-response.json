@@ -5,16 +5,16 @@
     "summary": "A relaxed three-day Seattle trip built around waterfront views, local food, and easy photo stops.",
     "lodgingSuggestions": [
       {
-        "name": "Downtown Seattle hotel area",
-        "neighborhood": "Downtown Seattle",
-        "costLevel": "$$",
-        "reason": "Close to several planned stops."
+        "name": "The Edgewater Hotel",
+        "neighborhood": "Downtown Waterfront",
+        "costLevel": "$$$",
+        "reason": "Waterfront views and a short ride from several planned stops."
       },
       {
-        "name": "Lower Queen Anne hotel area",
-        "neighborhood": "Uptown",
+        "name": "The Maxwell Hotel",
+        "neighborhood": "Queen Anne",
         "costLevel": "$$",
-        "reason": "Convenient for Seattle Center and waterfront transit."
+        "reason": "A colorful home base near Seattle Center and transit."
       }
     ],
     "days": [

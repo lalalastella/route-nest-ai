@@ -45,3 +45,16 @@ test('itinerary endpoint returns injected service data', async () => {
     assert.deepEqual(await response.json(), { ok: true, data });
   });
 });
+
+test('place-image endpoint validates input and returns injected visual data', async () => {
+  const data = { query: 'Space Needle', imageStatus: 'available', imageUrl: 'https://example.com/space-needle.jpg' };
+  await withServer({ getPlaceImage: async (input) => ({ ...data, destination: input.destination }) }, async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/place-image?query=Space%20Needle&destination=Seattle`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true, data: { ...data, destination: 'Seattle' } });
+
+    const invalid = await fetch(`${baseUrl}/api/place-image?query=`);
+    assert.equal(invalid.status, 400);
+    assert.equal((await invalid.json()).error.code, 'VALIDATION_ERROR');
+  });
+});

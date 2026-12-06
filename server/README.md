@@ -27,6 +27,7 @@ npm start
 - `GET /api/health`
 - `POST /api/itinerary`
 - `GET /api/weather?city=Seattle%2C%20Washington&startDate=2026-12-10&endDate=2026-12-12`
+- `GET /api/place-image?query=Pike%20Place%20Market&destination=Seattle%2C%20Washington`
 
 ## Verify
 
@@ -34,6 +35,6 @@ npm start
 npm test
 ```
 
-The suite tests input validation, generated-itinerary validation, retry behavior, error envelopes, chained weather calls, out-of-window handling, and real Express routes with mocked external services.
+The suite tests input validation, generated-itinerary validation, retry behavior, error envelopes, chained weather calls, out-of-window handling, relevant free-image selection, visual fallbacks, and real Express routes with mocked external services.
 
 The Open-Meteo implementation follows the official [Geocoding API](https://open-meteo.com/en/docs/geocoding-api) and [Forecast API](https://open-meteo.com/en/docs) parameter documentation.

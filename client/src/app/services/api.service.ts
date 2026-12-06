@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, throwError } from 'rxjs';
-import { ApiFailure, ApiSuccess, ItineraryData, ItineraryRequest, WeatherData } from '../models';
+import { ApiFailure, ApiSuccess, ItineraryData, ItineraryRequest, PlaceImageData, WeatherData } from '../models';
 
 export interface FriendlyApiError { code: string; message: string; retryable: boolean; }
 
@@ -27,6 +27,17 @@ export class ApiService {
         return response.data;
       }),
       catchError((error) => throwError(() => this.toFriendlyError(error)))
+    );
+  }
+
+  getPlaceImage(query: string, destination: string): Observable<PlaceImageData> {
+    const params = new HttpParams().set('query', query).set('destination', destination);
+    return this.http.get<ApiSuccess<PlaceImageData> | ApiFailure>('/api/place-image', { params }).pipe(
+      map((response) => {
+        if (!response.ok) throw response.error;
+        return response.data;
+      }),
+      catchError(() => [{ query, imageStatus: 'unavailable' as const }])
     );
   }
 

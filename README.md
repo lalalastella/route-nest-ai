@@ -33,7 +33,7 @@ Note: the README template uses the word “app” to mean the website or mobile 
 
 ## Project Summary
 
-RouteNest AI is an AI-assisted U.S. travel planner. Users provide a destination, dates, travel styles, budget level, pace, and transportation mode. The app generates a structured multi-day itinerary, displays weather information, builds Google Maps route links, provides external booking and guide links, and saves trips locally for later use.
+RouteNest AI is an AI-assisted U.S. travel planner. Users provide a destination, dates, travel styles, budget level, pace, and transportation mode. The app generates a structured multi-day itinerary, displays weather and an interactive destination map, adds sourced place and hotel imagery, builds Google Maps route links, provides external booking and guide links, and saves trips locally for later use.
 
 > Project status: the integrated Angular and Express MVP is implemented and tested. Only final team details, demo recording, and submission packaging remain.
 
@@ -45,6 +45,7 @@ Implemented backend and integration stack:
 
 - Node.js 20+ and Express 4 backend
 - Open-Meteo Geocoding and Forecast APIs
+- Wikipedia PageImages API for relevant free-license place imagery
 - OpenAI Chat Completions structured JSON output for itinerary generation
 - Native Node test runner for validation, service, and HTTP integration tests
 - Angular development proxy configuration for relative `/api` requests
@@ -67,7 +68,7 @@ Integrated start command:
 
 This starts the Express API on port 3000 and the Angular app on port 4200 from one terminal. The frontend development proxy forwards relative `/api` requests to Express.
 
-These exact commands were verified in a fresh `/private/tmp` export containing only Git-tracked files. The clean copy installed successfully, and the current suite passes all 26 automated tests (15 backend and 11 frontend). The production build completes successfully, the integrated app returns HTTP 200 from ports 3000 and 4200, and the Angular client reports zero production-dependency vulnerabilities.
+These exact commands were verified in a fresh `/private/tmp` export containing only Git-tracked files. The clean copy installed successfully, and the current suite passes all 33 automated tests (18 backend and 15 frontend). The production build completes successfully, the integrated app returns HTTP 200 from ports 3000 and 4200, and the Angular client reports zero production-dependency vulnerabilities.
 
 The backend can already be run and tested independently:
 
@@ -89,6 +90,8 @@ Resources currently planned or consulted:
 - A5 starter repository: https://github.com/travislindenreid/a5
 - Open-Meteo documentation: https://open-meteo.com/en/docs
 - Open-Meteo Geocoding API documentation: https://open-meteo.com/en/docs/geocoding-api
+- MediaWiki PageImages API documentation: https://www.mediawiki.org/wiki/API:Pageimages
+- OpenStreetMap embedding and export documentation: https://wiki.openstreetmap.org/wiki/Export_tab
 - Apple Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/
 - Google Maps URLs documentation: https://developers.google.com/maps/documentation/urls/get-started
 - Reddit Data API Terms: https://redditinc.com/policies/data-api-terms
@@ -104,6 +107,7 @@ AI development tool used: OpenAI Codex. Representative prompts include:
 - “Implement Stella's independent Express backend from the frozen RouteNest API contract, including request and generated-output validation, Open-Meteo chaining, AI timeout/retry behavior, and automated tests.”
 - “Create an isolated Angular frontend for RouteNest AI with three pages, accessible form errors and focus management, local trip persistence, editable itinerary cards, weather, maps, and external planning links.”
 - “Reference Apple Human Interface Guidelines and Stella's preference for calm, comfortable, scenic, food-aware planning; design the RouteNest logo and theme before applying a broader UI refresh.”
+- “Add map and scenic/hotel visual information throughout RouteNest without making the 12-hour project unstable or dependent on another paid key.”
 
 Codex responses were used to draft and review code, tests, documentation, and the visual system. Stella verified the generated work through automated tests, clean-copy builds, and browser acceptance checks. The app itself optionally calls the OpenAI API to generate structured itineraries; Sample Trip remains available when no API key is configured.
 
@@ -139,12 +143,14 @@ The frontend uses a RouteNest brand system informed by Apple Human Interface Gui
 
 ### 8. Describe the app’s re-usable components.
 
-The frontend implements six reusable standalone components:
+The frontend implements eight reusable standalone components:
 
 - `AppHeader` provides the same brand and primary navigation on all pages.
 - `PlaceCard` renders each attraction or restaurant and emits its remove action; it appears nine times in the Sample Trip.
 - `TripDay` groups and totals each day while reusing `PlaceCard` for every stop.
 - `WeatherCard` displays loading, available, unavailable, and error forecast states.
+- `MapPreview` turns verified destination coordinates into an interactive OpenStreetMap view with a Google Maps handoff.
+- `PlaceVisual` loads relevant free-license images for lodging and stops, displays source attribution, and provides a branded fallback.
 - `ResourceLinks` derives Google Flights, Booking.com, Airbnb, Google Hotels, Google Maps, and Reddit URLs from the active trip.
 - `StateMessage` gives consistent empty and error guidance on itinerary and saved-trip pages.
 
@@ -158,7 +164,7 @@ The app has three routed pages:
 
 ### 10. Describe the app’s interactive features.
 
-Verified interactions include form validation with a focused error summary, AI request loading/error/retry states, credential-free Sample Trip loading, weather loading, stop removal, immediate budget recalculation, automatic Google Maps route updates, trip saving, refresh recovery, saved-trip reopening, and deletion. Browser acceptance confirmed that removing the Sample Trip lunch changed the visible estimate from $163 to $128 and removed that stop from the Maps waypoint list.
+Verified interactions include form validation with a focused error summary, AI request loading/error/retry states, credential-free Sample Trip loading, weather and map loading, sourced place/hotel visuals with graceful fallbacks, stop removal, immediate budget recalculation, automatic Google Maps route updates, trip saving, refresh recovery, saved-trip reopening, and deletion. Browser acceptance confirmed that removing the Sample Trip lunch changed the visible estimate from $163 to $128 and removed that stop from the Maps waypoint list.
 
 ### Part 3: Advanced Feature
 
@@ -167,9 +173,10 @@ Verified interactions include form validation with a focused error summary, AI r
 Implemented backend evidence:
 
 - The weather endpoint performs two parameterized API requests in sequence. It first searches the Open-Meteo Geocoding API with the user's destination and a U.S. country filter. It then passes the returned latitude and longitude, requested dates, Fahrenheit unit, daily variables, and automatic timezone into the Forecast API. This was verified with a live Seattle request returning three forecast days.
+- The visual endpoint searches Wikipedia PageImages, restricts results to free-license thumbnails, ranks titles against the requested hotel or stop, caches successful and unavailable results, and returns a normal fallback state when no trustworthy match exists. The same Open-Meteo coordinates drive a key-free OpenStreetMap iframe rather than another geocoding request.
 - The AI endpoint requests strict structured JSON, enforces the selected 1–3 day length and pace limit, requires an attraction and restaurant every day, checks unique stop IDs, dates, times, durations, and non-negative cost estimates, and retries one malformed or invalid result.
 - Live AI acceptance used a local, Git-ignored key to generate a two-day Seattle trip through both the HTTP endpoint and Angular form. The response passed the production validator, rendered six real place stops and two lodging suggestions, loaded live weather, persisted at `/itinerary/draft`, and produced no browser console errors. The key and raw response were not logged or committed.
-- The backend has 15 passing automated tests covering validation, AI retry behavior, common error envelopes, weather chaining, timeouts, out-of-window forecasts, and Express routes. Eleven frontend tests cover the application shell, local persistence, API contract handling, weather parameters, and dynamic external URLs.
+- The backend has 18 passing automated tests covering validation, AI retry behavior, common error envelopes, weather chaining, timeouts, out-of-window forecasts, relevant image selection, visual fallbacks, and Express routes. Fifteen frontend tests cover the application shell, local persistence, API contract handling, weather and image parameters, dynamic external URLs, map URL construction and fallback guidance, and zoneless async visual updates.
 
 Complex local trip persistence is also implemented and browser-verified for drafts, saved routes, refresh recovery, edits, and deletion. The primary Advanced Feature evidence does not depend on an AI key or browser storage because the Open-Meteo chain is directly runnable without credentials.
 
@@ -177,7 +184,7 @@ Complex local trip persistence is also implemented and browser-verified for draf
 
 ### 12. Describe the design or accessibility principles demonstrated.
 
-The app demonstrates **Responsive Design** because travelers frequently check routes while moving between places on a phone, but may plan on a larger screen. The same interface changes from a two-column desktop planner to a single-column phone layout, reorganizes weather, lodging, day totals, and resource cards, and was visually inspected at desktop and 390-pixel phone widths.
+The app demonstrates **Responsive Design** because travelers frequently check routes while moving between places on a phone, but may plan on a larger screen. The same interface changes from a two-column desktop planner to a single-column phone layout, reorganizes weather, the interactive map, visual lodging cards, day totals, and resource cards, and was visually inspected at desktop and 390-pixel phone widths with zero horizontal overflow.
 
 It also demonstrates **Accessibility and clear system feedback**. Every control has a programmatic label; a skip link reaches the main content; route changes focus the page heading; invalid submission focuses a linked error summary; loading, saving, removal, and error updates use live regions; all actions use semantic buttons or links; focus rings are visible; and reduced-motion preferences disable nonessential transitions. These choices let keyboard and assistive-technology users plan and revisit trips without losing context.
 

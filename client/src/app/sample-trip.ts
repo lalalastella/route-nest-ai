@@ -12,8 +12,8 @@ export function createSampleTrip(): StoredTrip {
     destination: 'Seattle, Washington',
     summary: 'A relaxed three-day Seattle route built around waterfront views, local food, and easy photo stops.',
     lodgingSuggestions: [
-      { name: 'Downtown hotel area', neighborhood: 'Downtown Seattle', costLevel: '$$', reason: 'Close to Pike Place Market and central transit.' },
-      { name: 'Lower Queen Anne hotel area', neighborhood: 'Uptown', costLevel: '$$', reason: 'Convenient for Seattle Center and waterfront stops.' }
+      { name: 'The Edgewater Hotel', neighborhood: 'Downtown Waterfront', costLevel: '$$$', reason: 'Waterfront views and a short ride from several planned stops.' },
+      { name: 'The Maxwell Hotel', neighborhood: 'Queen Anne', costLevel: '$$', reason: 'A colorful home base near Seattle Center and transit.' }
     ],
     days: [
       { day: 1, date: '2026-12-10', walkingMilesEstimate: 2.5, stops: [

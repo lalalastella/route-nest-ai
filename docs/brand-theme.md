@@ -73,6 +73,14 @@ The two-role system keeps the interface familiar and highly legible while preser
 
 This references Apple’s hierarchy and material restraint without copying system components or using Apple trademarks.
 
+## Map and travel imagery
+
+- Treat each remote image as a quiet “route window,” using one consistent crop, rounded frame, and compact source label instead of a gallery treatment.
+- Use verified free-license Wikipedia/Wikimedia thumbnails for recognizable stops and lodging; always preserve the source link.
+- When no relevant photo is available, use the Nested Route arcs and Waypoint marker as an intentional fallback rather than a broken-image icon.
+- Frame the destination map with the same teal, rounded geometry, coordinate typography, and restrained elevation as the rest of RouteNest.
+- Visual media supports recognition and orientation; it never replaces the place name, reason, cost, time, or accessible text.
+
 ## Layout behavior
 
 ```text

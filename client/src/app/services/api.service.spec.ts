@@ -46,4 +46,13 @@ describe('ApiService', () => {
     request.flush({ ok: true, data: { location: {}, forecastStatus: 'unavailable', days: [] } });
     expect((await result).forecastStatus).toBe('unavailable');
   });
+
+  it('requests a destination-aware place image and tolerates unavailable visuals', async () => {
+    const result = firstValueFrom(service.getPlaceImage('Pike Place Market', 'Seattle, Washington'));
+    const request = http.expectOne((candidate) => candidate.url === '/api/place-image');
+    expect(request.request.params.get('query')).toBe('Pike Place Market');
+    expect(request.request.params.get('destination')).toBe('Seattle, Washington');
+    request.flush({ ok: true, data: { query: 'Pike Place Market', imageStatus: 'unavailable' } });
+    expect((await result).imageStatus).toBe('unavailable');
+  });
 });

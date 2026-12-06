@@ -62,6 +62,14 @@ export function validateWeatherQuery(query) {
   return { city, startDate: query.startDate, endDate: query.endDate };
 }
 
+export function validatePlaceImageQuery(query) {
+  const place = typeof query.query === 'string' ? query.query.trim() : '';
+  const destination = typeof query.destination === 'string' ? query.destination.trim() : '';
+  if (place.length < 2 || place.length > 120) invalid('query must be between 2 and 120 characters.');
+  if (destination.length > 100) invalid('destination must be 100 characters or fewer.');
+  return { query: place, destination };
+}
+
 export function validateGeneratedItinerary(data, request) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Response is not an object.');
   if (typeof data.summary !== 'string' || !data.summary.trim()) throw new Error('summary is required.');

@@ -129,6 +129,15 @@ Frontend behavior is frozen:
 - Treat a network failure as retryable.
 - Keep the itinerary visible when only weather fails.
 
+## 6A. Map and visual media handoff
+
+- `MapPreview` builds an OpenStreetMap iframe only from numeric coordinates already returned by `WeatherData.location`.
+- `PlaceVisual` calls `GET /api/place-image` for lodging suggestions and daily stops.
+- Visual data is presentation-only; do not add image URLs to AI output, `ItineraryData`, `StoredTrip`, fixtures, or localStorage.
+- A missing image, failed thumbnail, or failed visual API request must settle into the branded fallback instead of leaving a loading state or raising a page-level error.
+- Every remote image must keep its visible Wikipedia/Wikimedia source link, lazy loading, meaningful alt text, and `noopener noreferrer` on the external source.
+- Do not replace the free image endpoint with scraped hotel/booking images or a key-requiring provider without a contract review.
+
 ## 7. Independent development setup
 
 Tracy can build and test the UI without an AI key by using:

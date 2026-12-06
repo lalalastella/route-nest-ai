@@ -61,6 +61,15 @@ export interface WeatherData {
   days: WeatherDay[];
 }
 
+export interface PlaceImageData {
+  query: string;
+  imageStatus: 'available' | 'unavailable';
+  imageUrl?: string;
+  sourcePageUrl?: string;
+  sourceTitle?: string;
+  attribution?: string;
+}
+
 export interface StoredTrip extends ItineraryData {
   id: string;
   createdAt: string;
