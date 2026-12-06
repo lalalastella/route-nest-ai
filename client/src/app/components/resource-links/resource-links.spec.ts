@@ -8,6 +8,7 @@ describe('ResourceLinks', () => {
     expect(component.flightsUrl).toContain('Seattle%2C%20Washington');
     expect(component.hotelsUrl).toContain('Seattle%2C%20Washington');
     expect(component.airbnbUrl).toContain('Seattle%2C%20Washington');
+    expect(component.googleHotelsUrl).toContain('Seattle%2C%20Washington');
     expect(component.redditUrl).toContain('Seattle%2C%20Washington');
   });
 

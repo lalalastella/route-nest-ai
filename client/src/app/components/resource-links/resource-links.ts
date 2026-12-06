@@ -12,6 +12,7 @@ import { StoredTrip } from '../../models';
         <a [href]="flightsUrl" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✈</span><b>Flights</b><small>Google Flights</small></a>
         <a [href]="hotelsUrl" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌂</span><b>Hotels</b><small>Booking.com</small></a>
         <a [href]="airbnbUrl" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌂</span><b>Vacation stays</b><small>Airbnb</small></a>
+        <a [href]="googleHotelsUrl" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▦</span><b>Compare hotels</b><small>Google Hotels</small></a>
         <a [href]="mapsUrl" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span><b>Day 1 route</b><small>Google Maps</small></a>
         <a [href]="redditUrl" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span><b>Traveler tips</b><small>Reddit search</small></a>
       </div>
@@ -26,6 +27,7 @@ export class ResourceLinks {
   get flightsUrl(): string { return `https://www.google.com/travel/flights?q=Flights%20to%20${this.destination}`; }
   get hotelsUrl(): string { return `https://www.booking.com/searchresults.html?ss=${this.destination}`; }
   get airbnbUrl(): string { return `https://www.airbnb.com/s/homes?query=${this.destination}`; }
+  get googleHotelsUrl(): string { return `https://www.google.com/travel/search?q=Hotels%20in%20${this.destination}`; }
   get redditUrl(): string { return `https://www.reddit.com/search/?q=${this.destination}%20travel%20tips`; }
   get mapsUrl(): string {
     const stops = this.trip.days[0]?.stops ?? [];
