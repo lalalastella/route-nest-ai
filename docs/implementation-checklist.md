@@ -162,3 +162,13 @@ Tests and exit gate:
 - A clean extracted copy installs, tests, builds, and starts using README instructions.
 - ZIP inventory contains every required deliverable and none of the excluded directories/files.
 - Canvas receives an initial safety submission before final polish, then the verified final ZIP.
+
+Packaging dry-run evidence (2026-12-06):
+
+- Cloned the current branch into a new `/private/tmp` directory so the real repository and final team fields were not modified.
+- Added temporary test-only team details and a one-second synthetic MP4, then ran `npm run package:submission`.
+- Strict verification passed and produced `RouteNest_AI_A5_Group7.zip` with the expected `route-nest-ai/` top-level folder.
+- `unzip -t` validated every archived file with no compression errors.
+- ZIP inventory contained `README.md`, identical `readme.txt`, `demo.mp4`, source, contracts, tests, documentation, and both `.env.example` files.
+- ZIP inventory contained no `.git`, `node_modules`, `dist`, `.angular`, real `.env`, API key, or build cache.
+- The real final ZIP remains intentionally blocked until Tracy's email, verified development hours, and the actual demo video replace the temporary test inputs.
