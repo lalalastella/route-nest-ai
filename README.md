@@ -20,7 +20,7 @@ Names:
 
 Emails:
 
-- Stella Jiang: [TODO: add UCI email in the final Canvas submission copy]
+- Stella Jiang: yuxuj10@uci.edu
 - Tracy Chen: [TODO: add UCI email]
 
 Responsibility split:
@@ -171,7 +171,7 @@ It also demonstrates **Accessibility and clear system feedback**. Every control 
 
 ## Final Submission Checklist
 
-- [ ] Replace every TODO marker.
+- [ ] Replace every remaining TODO marker.
 - [x] Add the exact Canvas group: A5 Group 7.
 - [ ] Add Tracy’s UCI email.
 - [x] Verify the framework and package list.

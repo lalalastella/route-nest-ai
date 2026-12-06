@@ -80,7 +80,7 @@ Tests and exit gate:
 
 ## Stage 5 — Styling, responsive design, and accessibility
 
-Status: desktop and 390px visual acceptance passed; full keyboard and 200% zoom gates pending
+Status: accepted on the fallback branch
 
 Subtasks:
 
@@ -96,6 +96,14 @@ Tests and exit gate:
 - Complete Plan → Sample → Save → Delete Stop → Saved Trips flow works by keyboard.
 - Each route has one focusable `h1`, labeled controls, semantic buttons/links, and no horizontal overflow.
 - Text and controls remain readable at 200% browser zoom.
+
+Acceptance evidence (2026-12-06):
+
+- Inspected desktop, 390px phone, and 640px zoom-equivalent layouts.
+- Verified zero horizontal overflow at the 640px CSS viewport equivalent to a 1280px desktop viewed at 200%.
+- Used keyboard activation for Sample Trip, save, Saved Trips navigation, and reopening the saved route.
+- Confirmed the first Tab after route-heading focus reaches the first relevant form control.
+- Corrected the route focus timing after browser evidence showed the initial implementation focused before the new heading rendered.
 
 ## Stage 6 — Integrated regression and one-command run
 

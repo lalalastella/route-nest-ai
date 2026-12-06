@@ -18,6 +18,6 @@ export class App {
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       takeUntilDestroyed(this.destroyRef)
-    ).subscribe(() => queueMicrotask(() => document.querySelector<HTMLElement>('main h1')?.focus()));
+    ).subscribe(() => setTimeout(() => document.querySelector<HTMLElement>('main h1')?.focus()));
   }
 }
