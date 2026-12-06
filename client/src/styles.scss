@@ -26,7 +26,7 @@ h1[tabindex='-1']:focus { outline: none; }
 .site-header { width: min(1240px, calc(100% - 3rem)); height: 82px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 700; letter-spacing: -.03em; font-size: 1.15rem; }
 .brand b { color: var(--teal); }
-.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; color: var(--white); background: var(--navy); border-radius: 50% 50% 50% 12%; font-size: 1.5rem; transform: rotate(-8deg); }
+.brand-mark { display: block; width: 38px; height: 38px; flex: 0 0 auto; }
 .site-header nav { display: flex; gap: .5rem; }
 .site-header nav a { padding: .55rem .8rem; color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; border-radius: 8px; }
 .site-header nav a:hover, .site-header nav a.active { color: var(--navy); background: var(--mist); }
@@ -175,7 +175,7 @@ input::placeholder { color: #8a9a9d; }
   .site-header { height: 70px; }
   .site-header nav a { padding: .45rem; font-size: .72rem; }
   .brand { font-size: .95rem; }
-  .brand-mark { width: 32px; height: 32px; }
+  .brand-mark { width: 34px; height: 34px; }
   .plan-shell { gap: 2.5rem; padding-top: 1.5rem; }
   .plan-intro h1 { font-size: 3.7rem; }
   .route-preview { margin-top: 2rem; }

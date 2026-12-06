@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">RouteNest monochrome mark</title>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="#15313A"/>
+  <path d="M16.5 41.5c0-11.2 8.1-20 19-20 8.6 0 14.5 5.8 14.5 14.8M23 42c0-7.5 5.3-13.4 12.5-13.4 5.7 0 9.6 3.8 9.6 9.6M29.5 42.3c0-3.8 2.7-6.7 6.3-6.7 2.5 0 4.5 1.5 5.2 3.7" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="16.5" cy="41.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="50" cy="36.3" r="5" fill="#FFFFFF"/>
+</svg>

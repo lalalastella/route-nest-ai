@@ -7,7 +7,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   template: `
     <header class="site-header">
       <a class="brand" routerLink="/plan" aria-label="RouteNest home">
-        <span class="brand-mark" aria-hidden="true">⌁</span>
+        <img class="brand-mark" src="/brand/routenest-mark.svg" alt="" width="38" height="38" />
         <span>RouteNest <b>AI</b></span>
       </a>
       <nav aria-label="Primary navigation">

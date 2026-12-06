@@ -89,6 +89,7 @@ Resources currently planned or consulted:
 - A5 starter repository: https://github.com/travislindenreid/a5
 - Open-Meteo documentation: https://open-meteo.com/en/docs
 - Open-Meteo Geocoding API documentation: https://open-meteo.com/en/docs/geocoding-api
+- Apple Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/
 - Google Maps URLs documentation: https://developers.google.com/maps/documentation/urls/get-started
 - Reddit Data API Terms: https://redditinc.com/policies/data-api-terms
 - Project API contract: docs/api-contract.md
