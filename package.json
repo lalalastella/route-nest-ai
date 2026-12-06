@@ -6,7 +6,9 @@
     "install:all": "npm install --prefix client && npm install --prefix server",
     "start": "concurrently --kill-others --names API,WEB --prefix-colors cyan,green \"npm start --prefix server\" \"npm start --prefix client\"",
     "build": "npm run build --prefix client",
-    "test": "npm test --prefix server && npm test --prefix client -- --watch=false"
+    "test": "npm test --prefix server && npm test --prefix client -- --watch=false",
+    "verify:preflight": "node scripts/verify-submission.mjs --preflight",
+    "verify:submission": "node scripts/verify-submission.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

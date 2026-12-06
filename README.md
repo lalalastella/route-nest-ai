@@ -60,13 +60,14 @@ Implemented fallback frontend stack:
 
 Integrated fallback command:
 
-    npm install
-    npm run install:all
+    npm ci
+    npm ci --prefix client
+    npm ci --prefix server
     npm start
 
 This starts the Express API on port 3000 and the Angular app on port 4200 from one terminal. The frontend development proxy forwards relative `/api` requests to Express.
 
-TODO before submission: repeat these instructions in a newly extracted copy of the final ZIP and record the clean-run result.
+These exact commands were verified in a fresh `/private/tmp` export containing only Git-tracked files. The clean copy installed successfully, passed all 20 automated tests, completed the production build, returned HTTP 200 from ports 3000 and 4200, and reported zero production-dependency vulnerabilities in the Angular client.
 
 The backend can already be run and tested independently:
 
@@ -98,8 +99,7 @@ Representative development prompts are recorded as work happens in `ai-log.md`; 
 ### 5. What classmates or other individuals did you consult?
 
 - Stella Jiang and Tracy Chen discussed project scope, the frontend/backend API contract, feature ownership, rubric coverage, testing, and submission responsibilities.
-
-TODO before submission: add any other classmates, course staff, or individuals consulted. If there were none, explicitly write “None.”
+- Other individuals consulted: None.
 
 ## Requirements
 
@@ -107,16 +107,16 @@ TODO before submission: add any other classmates, course staff, or individuals c
 
 ### 6. How many assignment points do you believe you completed?
 
-    */10 total
-    */1 Styling
-    */1 Re-used Component
-    */1 Multiple pages
-    */2 Interactivity
-    */3 Advanced feature
-    */2 Use of design/accessibility principle (1 base + 1 bonus)
-    */2 Overall compelling submission (1 base + 1 bonus)
+    10/10 total
+    1/1 Styling
+    1/1 Re-used Component
+    1/1 Multiple pages
+    2/2 Interactivity
+    3/3 Advanced feature
+    2/2 Use of design/accessibility principle (1 base + 1 bonus)
+    2/2 Overall compelling submission (1 base + 1 bonus)
 
-TODO before submission: replace every asterisk with an evidence-based self-assessment.
+This self-assessment is supported by the implemented evidence below and the staged acceptance record in `docs/implementation-checklist.md`. Final demo timestamps will be added after recording.
 
 ### Part 1: Styling
 
@@ -174,14 +174,14 @@ It also demonstrates **Accessibility and clear system feedback**. Every control 
 - [ ] Replace every TODO marker.
 - [x] Add the exact Canvas group: A5 Group 7.
 - [ ] Add Tracy’s UCI email.
-- [ ] Verify the framework and package list.
-- [ ] Verify installation and start commands from a clean extraction.
+- [x] Verify the framework and package list.
+- [x] Verify installation and start commands from a clean extraction.
 - [ ] Record actual development hours.
 - [ ] List every external resource and URL actually used.
 - [ ] Copy representative real prompts from ai-log.md.
-- [ ] Complete the consultation answer.
-- [ ] Complete the rubric self-assessment.
-- [ ] Replace planned descriptions with implemented evidence.
+- [x] Complete the consultation answer.
+- [x] Complete the rubric self-assessment.
+- [x] Replace planned descriptions with implemented evidence.
 - [ ] Add demo timestamps.
 - [ ] Make readme.txt identical to README.md.
 - [ ] Confirm demo.mp4 is included and playable.

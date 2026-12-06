@@ -115,6 +115,16 @@ Tests and exit gate:
 - `npm start` exposes health at port 3000 and the app at port 4200.
 - Sample flow works with no `.env`; live weather works; missing AI key has a recoverable message.
 
+Clean-copy evidence (2026-12-06):
+
+- Exported only Git-tracked files into a new `/private/tmp` directory.
+- Ran `npm ci` independently at root, `client/`, and `server/`.
+- Passed 15 backend tests and 5 frontend tests.
+- Completed the Angular production build at 362.81 kB raw / 94.09 kB estimated transfer.
+- Started both processes with root `npm start`.
+- Received HTTP 200 and expected content from `/api/health` on port 3000 and the Angular document on port 4200.
+- `npm audit --omit=dev` reported zero client production-dependency vulnerabilities.
+
 ## Stage 7 — Submission materials
 
 Status: pending final integration
