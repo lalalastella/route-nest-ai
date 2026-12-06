@@ -194,6 +194,6 @@ Before merging work, verify together:
 - Backend implementation checkpoint: `fc3bb8c` on `stella/backend-data`.
 - Current full integration and branded frontend: commit `34e2242` on `stella/frontend-fallback`.
 - Tracy must accept the pending collaborator invitation, create `tracy/ui-final` from `origin/main`, and merge `origin/stella/frontend-fallback` before editing.
-- The exact start, verification, polish, and hand-back steps are in `docs/tracy-start-here.md`.
+- The exact start, verification, independent completion, and joint final-review steps are in `docs/tracy-start-here.md`.
 - Contract fixtures, Angular proxy, Sample Trip fallback, persistence, and API services are already present.
 - Remaining final-submission inputs are tracked separately in the README and submission preflight; they do not change this contract.

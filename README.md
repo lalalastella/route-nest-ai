@@ -25,9 +25,9 @@ Emails:
 
 Responsibility split:
 
-- **Stella:** Backend, AI itinerary API, weather API, data contract, validation, and final integration.
+- **Stella:** Backend, AI itinerary API, weather API, data contract, validation, and integrated baseline.
 - **Tracy:** Angular frontend, routing, forms, itinerary UI, local persistence, styling, responsive design, and accessibility.
-- **Joint:** Contract review, integration testing, README review, demo recording, and submission.
+- **Joint:** Final branch review and merge, integration testing, README review, and—when useful—demo recording and submission ZIP preparation.
 
 Note: the README template uses the word “app” to mean the website or mobile app built for this project.
 

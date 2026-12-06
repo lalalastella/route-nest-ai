@@ -113,20 +113,21 @@ Verify all of the following:
 - `npm run build` passes.
 - `npm run verify:preflight` has no new failures.
 
-## 7. Commit, push, and hand back
+## 7. Complete the branch and prepare for one joint review
 
-Keep commits small and use Tracy's own Git identity. Push only the Tracy branch:
+Tracy owns completion of the agreed frontend scope, including fixing UI issues, updating relevant tests and documentation, and leaving the branch in a reviewable state. Keep commits small, use Tracy's own Git identity, and push only the Tracy branch:
 
 ```bash
 git push -u origin tracy/ui-final
 ```
 
-Send Stella:
+Before the joint review, Tracy should complete these items directly on `tracy/ui-final`:
 
-1. Final commit hash.
-2. Files changed and a short explanation.
-3. `npm test`, `npm run build`, and `npm run verify:preflight` results.
-4. Any known UI issue or contract question.
-5. Tracy's UCI email and actual development hours for the README.
+1. Finish the frontend/UX work and resolve all issues within Tracy's scope.
+2. Add or update tests for behavior that changed.
+3. Update the relevant frontend/design README descriptions when the implementation changes.
+4. Replace Tracy's email and development-hour placeholders with truthful final information.
+5. Run `npm test`, `npm run build`, and `npm run verify:preflight` successfully.
+6. Commit and push all completed work; keep any known limitation clearly documented in the branch or pull-request description.
 
-Stella will perform the final integration review, update truthful team contribution details, record the demo, and build the submission ZIP.
+After both independent scopes are complete, Stella and Tracy perform one joint final review. They verify the complete workflow, merge the finished branch, confirm truthful team contribution details, and—when useful—record the demo and create/check the submission ZIP together. Neither teammate needs to manually relay routine file lists or command output during development unless a blocking contract problem requires coordination.

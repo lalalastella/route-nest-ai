@@ -9,7 +9,7 @@
 - Validation, timeout, retry, and error envelopes
 - Open-Meteo geocoding and forecast chaining
 - Contract samples and backend tests
-- Root start script, proxy support, and final integration
+- Root start script, proxy support, and integrated baseline
 - Technical and Advanced Feature README sections
 
 Primary branch:
@@ -45,8 +45,10 @@ Primary directories:
 - Contract freeze
 - One API integration session
 - Cross-testing
+- Final branch review and merge
 - README final review
-- Demo, ZIP, and Canvas submission
+- Demo and submission ZIP when joint work is useful
+- Canvas submission
 
 ## Working rule
 
