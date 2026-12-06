@@ -24,6 +24,19 @@ Error:
 
 Dates use YYYY-MM-DD. Times use 24-hour HH:mm.
 
+## GET /api/health
+
+Success:
+
+    {
+      "ok": true,
+      "data": {
+        "status": "ready"
+      }
+    }
+
+This endpoint verifies that the Express process is available. It does not require an AI key and does not call an external service.
+
 ## POST /api/itinerary
 
 Request:

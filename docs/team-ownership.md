@@ -51,3 +51,10 @@ Primary directories:
 ## Working rule
 
 The frontend uses the sample responses while the backend is unfinished. The backend uses curl or test scripts while the frontend is unfinished. Both sides integrate only after their independent acceptance checks pass.
+
+## Current handoff status
+
+- Stella backend ready: commit `fc3bb8c` on `stella/backend-data`.
+- Frontend integration guide: `docs/frontend-integration.md`.
+- Angular development proxy: `proxy.conf.json`.
+- Tracy can continue with fixtures even when no `OPENAI_API_KEY` is present.
