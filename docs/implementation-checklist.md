@@ -5,7 +5,7 @@ Every stage must meet its exit gate before the next stage is considered accepted
 ## Stage 1 — Frozen data contract and backend
 
 Owner: Stella  
-Status: accepted on `stella/backend-data` and inherited by `codex/frontend-fallback`
+Status: accepted on `stella/backend-data` and inherited by `stella/frontend-fallback`
 
 Subtasks:
 
@@ -24,7 +24,7 @@ Tests and exit gate:
 
 ## Stage 2 — Three-page Angular workflow
 
-Owner: Tracy primary; Stella fallback on `codex/frontend-fallback`  
+Owner: Tracy primary; Stella fallback on `stella/frontend-fallback`  
 Status: accepted on the fallback branch
 
 Subtasks:
