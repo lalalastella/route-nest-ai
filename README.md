@@ -1,71 +1,170 @@
-# A5
+# RouteNest AI
+
+## Course and Assignment Information
+
+- **Course:** IN4MATX 133: User Interaction Software
+- **Term:** Fall 2026
+- **Assignment:** A5: Open-Ended Web/App Dev Project
+- **Canvas group:** A5 Group 7
+- **Project:** RouteNest AI
+- **Due:** Monday, December 7, 2026 at 11:59 PM PT
+- **Upstream starter:** [travislindenreid/a5](https://github.com/travislindenreid/a5)
+- **Team repository:** [lalalastella/route-nest-ai](https://github.com/lalalastella/route-nest-ai)
+
 ## Authors
-Names: [student names here]
 
-Emails: [student emails here]
+Names:
 
-Note: the README template uses the word "app" to mean the "website" OR "mobile app" you build for this project.
+- Stella Jiang — GitHub: [@lalalastella](https://github.com/lalalastella)
+- Tracy Chen — GitHub: [@TracyZexiChen](https://github.com/TracyZexiChen)
+
+Emails:
+
+- Stella Jiang: [TODO: add UCI email in the final Canvas submission copy]
+- Tracy Chen: [TODO: add UCI email]
+
+Responsibility split:
+
+- **Stella:** Backend, AI itinerary API, weather API, data contract, validation, and final integration.
+- **Tracy:** Angular frontend, routing, forms, itinerary UI, local persistence, styling, responsive design, and accessibility.
+- **Joint:** Contract review, integration testing, README review, demo recording, and submission.
+
+Note: the README template uses the word “app” to mean the website or mobile app built for this project.
+
+## Project Summary
+
+RouteNest AI is an AI-assisted U.S. travel planner. Users provide a destination, dates, travel styles, budget level, pace, and transportation mode. The app generates a structured multi-day itinerary, displays weather information, builds Google Maps route links, provides external booking and guide links, and saves trips locally for later use.
+
+> Project status: preparation and contract phase. Replace all TODO markers and planned-language statements with verified final information before submission.
 
 ## Project Basics
-1. What framework(s) did you use?
 
+### 1. What framework(s) did you use?
 
+Planned stack:
 
-2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
+- Angular frontend
+- Node.js and Express backend
+- Open-Meteo Geocoding and Forecast APIs
+- A GenAI API for structured itinerary generation
+- Browser localStorage for draft and saved-trip persistence
 
+TODO before submission: replace “planned” with the final verified stack and list important packages.
 
+### 2. How can we run your app?
 
-3. How long, in hours, did it take you to complete this assignment?
+Planned command:
 
+    npm install
+    npm start
 
+TODO before submission: test these instructions in a newly extracted copy of the final ZIP. Document required environment variables and any setup steps.
 
-4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
+### 3. How long, in hours, did it take you to complete this assignment?
 
+TODO: record actual combined and per-person development hours.
 
+### 4. What online resources did you consult?
 
-5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
+Resources currently planned or consulted:
 
+- A5 starter repository: https://github.com/travislindenreid/a5
+- Open-Meteo documentation: https://open-meteo.com/en/docs
+- Google Maps URLs documentation: https://developers.google.com/maps/documentation/urls/get-started
+- Reddit Data API Terms: https://redditinc.com/policies/data-api-terms
+- Project API contract: docs/api-contract.md
+- AI prompt log: ai-log.md
 
+TODO before submission: add every source actually used and copy representative, real AI queries from ai-log.md.
+
+### 5. What classmates or other individuals did you consult?
+
+- Stella Jiang and Tracy Chen discussed project scope, the frontend/backend API contract, feature ownership, rubric coverage, testing, and submission responsibilities.
+
+TODO before submission: add any other classmates, course staff, or individuals consulted. If there were none, explicitly write “None.”
 
 ## Requirements
-### Overall
-6. How many assignment points do you believe you completed (replace the *'s with your numbers)?
 
-*/10
-- */1 Styling
-- */1 Re-used Component
-- */1 Multiple pages
-- */2 Interactivity
-- */3 Advanced feature
-- */2 Use of design/ accessibility principle (1 base + 1 bonus)
-- */2 Overall compelling submission (1 base + 1 bonus)
+### Overall
+
+### 6. How many assignment points do you believe you completed?
+
+    */10 total
+    */1 Styling
+    */1 Re-used Component
+    */1 Multiple pages
+    */2 Interactivity
+    */3 Advanced feature
+    */2 Use of design/accessibility principle (1 base + 1 bonus)
+    */2 Overall compelling submission (1 base + 1 bonus)
+
+TODO before submission: replace every asterisk with an evidence-based self-assessment.
 
 ### Part 1: Styling
-7. In a couple of sentences, describe what **styling** you applied to your app to differentiate it from your framework's default components. Make sure to point out your colors, font, and other CSS property.
 
+### 7. Describe the styling applied to the app.
 
+TODO after implementation: identify the final font, color system, and additional pervasive CSS properties such as spacing, card radius, shadows, borders, or timeline styling.
 
-### Part 2: Basic features
-In a couple of sentences each, describe your app's ...
+### Part 2: Basic Features
 
-8. re-usable components.
+### 8. Describe the app’s re-usable components.
 
+TODO after implementation: document components such as AppHeader, PlaceCard, TripDay, WeatherCard, ResourceLinks, and StateMessage, but list only components actually implemented and reused.
 
+### 9. Describe the app’s pages.
 
-9. pages.
+Planned pages:
 
+- Plan Trip
+- Itinerary
+- Saved Trips
 
+TODO after implementation: describe the final purpose and navigation behavior of each page.
 
-10. interactive feature(s).
+### 10. Describe the app’s interactive features.
 
+Planned interactions include form validation, itinerary generation, Sample Trip loading, stop removal, budget recalculation, Google Maps route generation, trip saving, refresh recovery, saved-trip reopening, and deletion.
 
+TODO after implementation: keep only verified working features.
 
-### Part 3: Advanced feature
-11. What advanced feature did your app implement? In **about a paragraph**, describe the feature, making sure to justify how it meaningfully impacts the user experience.
+### Part 3: Advanced Feature
 
+### 11. What advanced feature did the app implement?
 
+Planned primary evidence:
 
-### Part 4: Design & accessibility
-12. In about a paragraph, describe the design or accessibility principle that your app demonstrates, making sure to justify both **WHY that principle mattered** to prioritize for your app specifically, and HOW that principle is demonstrated in your app's functionality.
+- A chained Open-Meteo workflow: geocode a U.S. city, then pass its coordinates and trip dates into the forecast API.
+- Complex trip JSON persistence, including preferences, itinerary days, stops, lodging suggestions, weather, and resource links.
+- Structured AI itinerary generation as an additional product feature.
 
+TODO after implementation: write the final paragraph using only tested behavior and explain how it meaningfully improves the user experience.
 
+### Part 4: Design & Accessibility
+
+### 12. Describe the design or accessibility principles demonstrated.
+
+Planned principles:
+
+- Responsive Design for phone, tablet, and desktop use.
+- Accessibility through a skip link, focus management, accessible error summaries, aria-live status announcements, and a complete keyboard workflow.
+
+TODO after implementation: explain why these principles matter specifically for travelers and point to the final interface evidence.
+
+## Final Submission Checklist
+
+- [ ] Replace every TODO marker.
+- [x] Add the exact Canvas group: A5 Group 7.
+- [ ] Add Tracy’s UCI email.
+- [ ] Verify the framework and package list.
+- [ ] Verify installation and start commands from a clean extraction.
+- [ ] Record actual development hours.
+- [ ] List every external resource and URL actually used.
+- [ ] Copy representative real prompts from ai-log.md.
+- [ ] Complete the consultation answer.
+- [ ] Complete the rubric self-assessment.
+- [ ] Replace planned descriptions with implemented evidence.
+- [ ] Add demo timestamps.
+- [ ] Make readme.txt identical to README.md.
+- [ ] Confirm demo.mp4 is included and playable.
+- [ ] Confirm no API keys, .env files, node_modules, or .angular cache are in the ZIP.
