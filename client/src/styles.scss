@@ -135,7 +135,7 @@ input::placeholder { color: #8a9a9d; }
 .place-meta { display: flex; gap: 1rem; color: var(--muted); font-size: .64rem; }
 .icon-button { width: 32px; height: 32px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 .icon-button:hover { color: white; background: var(--danger); border-color: var(--danger); }
-.resource-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .7rem; }
 .resource-grid a { padding: 1rem; display: grid; color: var(--ink); background: var(--paper); border-radius: 12px; text-decoration: none; }
 .resource-grid a:hover { background: var(--sky); transform: translateY(-2px); }
 .resource-grid a > span { color: var(--sunrise); font-size: 1.3rem; }

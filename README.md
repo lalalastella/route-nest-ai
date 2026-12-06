@@ -134,7 +134,7 @@ The fallback frontend implements six reusable standalone components:
 - `PlaceCard` renders each attraction or restaurant and emits its remove action; it appears nine times in the Sample Trip.
 - `TripDay` groups and totals each day while reusing `PlaceCard` for every stop.
 - `WeatherCard` displays loading, available, unavailable, and error forecast states.
-- `ResourceLinks` derives flight, hotel, Google Maps, and Reddit URLs from the active trip.
+- `ResourceLinks` derives Google Flights, Booking.com, Airbnb, Google Maps, and Reddit URLs from the active trip.
 - `StateMessage` gives consistent empty and error guidance on itinerary and saved-trip pages.
 
 ### 9. Describe the app’s pages.
