@@ -105,6 +105,8 @@ Acceptance evidence (2026-12-06):
 - Used keyboard activation for Sample Trip, save, Saved Trips navigation, and reopening the saved route.
 - Confirmed the first Tab after route-heading focus reaches the first relevant form control.
 - Corrected the route focus timing after browser evidence showed the initial implementation focused before the new heading rendered.
+- Applied the Nested Route logo and shared Apple-informed RouteNest theme across navigation, forms, itinerary/weather/lodging/resource surfaces, saved trips, empty states, controls, and focus styling.
+- Re-inspected desktop and 390px phone layouts after the theme pass; confirmed zero phone overflow and changed the mobile planner heading to a stacked hierarchy after visual review.
 
 ## Stage 6 — Integrated regression and one-command run
 

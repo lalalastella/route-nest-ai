@@ -123,7 +123,7 @@ This self-assessment is supported by the implemented evidence below and the stag
 
 ### 7. Describe the styling applied to the app.
 
-The fallback frontend uses a road-journal visual system rather than framework-default styling. Newsreader supplies characterful route and destination headings while Manrope keeps forms and trip details easy to scan. A deep route-navy and teal palette is paired with mist blue, paper white, and a restrained sunrise-orange accent. Shared CSS variables control colors, 22-pixel card radii, borders, shadows, spacing, focus rings, and the dotted daily-route timeline across all pages. The interface also includes custom segmented choices, itinerary stamps, map-style coordinate labels, and consistent hover and reduced-motion behavior.
+The fallback frontend uses a RouteNest brand system informed by Apple Human Interface Guidelines rather than framework-default styling or copied Apple components. The interface uses a familiar system-font stack for controls and body copy, with Newsreader reserved for destination and travel-display moments. Cloud neutral surfaces, Graphite text, Route Teal actions, and one restrained Waypoint orange accent make state and hierarchy consistent across all three pages. The custom Nested Route SVG mark combines nest-like route arcs with a warm destination point and also serves as the favicon. Shared CSS variables control 22-pixel card radii, quiet borders, low-opacity shadows, spacing, focus rings, the dotted itinerary timeline, and responsive stacking. Translucent material is reserved for the sticky navigation while content cards stay opaque and legible; hover and motion behavior respects reduced-motion preferences.
 
 ### Part 2: Basic Features
 
