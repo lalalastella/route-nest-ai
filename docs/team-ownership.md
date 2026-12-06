@@ -34,7 +34,7 @@ Primary directories:
 
 Primary branch:
 
-    tracy/angular-frontend
+    tracy/ui-final (create from origin/stella/frontend-fallback)
 
 Primary directories:
 
