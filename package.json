@@ -1,0 +1,17 @@
+{
+  "name": "routenest-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix client && npm install --prefix server",
+    "start": "concurrently --kill-others --names API,WEB --prefix-colors cyan,green \"npm start --prefix server\" \"npm start --prefix client\"",
+    "build": "npm run build --prefix client",
+    "test": "npm test --prefix server && npm test --prefix client -- --watch=false"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

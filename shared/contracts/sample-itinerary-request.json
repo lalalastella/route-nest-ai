@@ -1,0 +1,9 @@
+{
+  "destination": "Seattle, Washington",
+  "startDate": "2026-12-10",
+  "days": 3,
+  "styles": ["relaxed", "photography", "food"],
+  "budgetLevel": "medium",
+  "pace": "light",
+  "transportation": "driving"
+}

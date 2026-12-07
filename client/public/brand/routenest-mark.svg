@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">RouteNest mark</title>
+  <desc id="description">Three nested route arcs connecting a start point to a warm destination point.</desc>
+  <defs>
+    <linearGradient id="surface" x1="10" y1="7" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#168A80"/>
+      <stop offset="1" stop-color="#0C4F51"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="14" y1="8" x2="45" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-12%" y="-8%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#073638" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#surface)" filter="url(#shadow)"/>
+  <path d="M5 20C13 9 30 5 43 8c7 2 12 6 16 12V7H5v13Z" fill="url(#shine)"/>
+  <path d="M16.5 41.5c0-11.2 8.1-20 19-20 8.6 0 14.5 5.8 14.5 14.8" fill="none" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 42c0-7.5 5.3-13.4 12.5-13.4 5.7 0 9.6 3.8 9.6 9.6" fill="none" stroke="#FFFDF8" stroke-opacity=".72" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M29.5 42.3c0-3.8 2.7-6.7 6.3-6.7 2.5 0 4.5 1.5 5.2 3.7" fill="none" stroke="#FFFDF8" stroke-opacity=".48" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="16.5" cy="41.5" r="2.5" fill="#FFFDF8"/>
+  <circle cx="50" cy="36.3" r="5" fill="#FF9F4A" stroke="#FFFDF8" stroke-width="2.5"/>
+</svg>

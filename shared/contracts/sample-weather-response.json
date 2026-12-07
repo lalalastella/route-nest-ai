@@ -12,10 +12,24 @@
     "days": [
       {
         "date": "2026-12-10",
-        "temperatureMaxF": 48,
+        "temperatureMaxF": 55.5,
+        "temperatureMinF": 40.7,
+        "precipitationProbabilityMax": 87,
+        "weatherCode": 55
+      },
+      {
+        "date": "2026-12-11",
+        "temperatureMaxF": 45.5,
+        "temperatureMinF": 39.5,
+        "precipitationProbabilityMax": 26,
+        "weatherCode": 51
+      },
+      {
+        "date": "2026-12-12",
+        "temperatureMaxF": 43.5,
         "temperatureMinF": 39,
-        "precipitationProbabilityMax": 60,
-        "weatherCode": 61
+        "precipitationProbabilityMax": 33,
+        "weatherCode": 51
       }
     ]
   }
