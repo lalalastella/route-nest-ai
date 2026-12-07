@@ -1,0 +1,41 @@
+<main id="main-content" tabindex="-1" class="page-shell saved-shell">
+  <section class="page-heading">
+    <p class="coordinate-label">Saved trips</p>
+    <h1 tabindex="-1">Your trips</h1>
+    <p>Saved trips live in this browser, so they won't show up on another device.</p>
+  </section>
+  <p class="sr-only" role="status">{{ status }}</p>
+  @if (!trips.length) {
+    <app-state-message title="No saved trips yet" message="Plan a trip and press Save. It will show up here." kind="empty" />
+    <div class="center-actions"><a class="primary-button" routerLink="/plan">Plan your first trip</a></div>
+  } @else {
+    <div class="saved-grid">
+      @for (trip of trips; track trip.id) {
+        <article class="saved-card">
+          @if (coverStop(trip); as cover) { <app-place-visual [name]="cover" [destination]="trip.destination" /> }
+          @else { <div class="place-visual" aria-hidden="true"><div class="visual-fallback"><span></span><span></span><i></i><b>No stops yet</b></div></div> }
+          <div class="saved-card-body">
+          <div class="saved-card-top"><span>{{ plural(trip.days.length, 'day') }} · {{ plural(stopTotal(trip), 'stop') }}</span><span class="source-tag">{{ trip.source === 'ai' ? 'AI plan' : 'Sample' }}</span></div>
+          <h2>{{ trip.destination }}</h2>
+          <p>@if (trip.days.length > 1) { {{ trip.days[0].date | date:'MMM d':'UTC' }} to }{{ trip.days.at(-1)!.date | date:'MMM d, y':'UTC' }}</p>
+          <p class="saved-summary">{{ trip.summary }}</p>
+          @if (confirmingId === trip.id) {
+            <div class="saved-actions confirm" role="group" [attr.aria-label]="'Confirm deleting ' + trip.destination">
+              <span>Delete this trip? This can't be undone.</span>
+              <span class="confirm-buttons">
+                <button type="button" class="text-button" (click)="cancelDelete(trip.id)">Keep it</button>
+                <button type="button" class="danger-button" [id]="'confirm-delete-' + trip.id" (click)="deleteTrip(trip.id, trip.destination)">Delete</button>
+              </span>
+            </div>
+          } @else {
+            <div class="saved-actions">
+              <a class="primary-button small" [id]="'open-' + trip.id" [routerLink]="['/itinerary', trip.id]" [attr.aria-label]="'Open ' + trip.destination + ' trip'">Open trip</a>
+              <button type="button" class="text-button danger" [id]="'delete-' + trip.id" (click)="askDelete(trip.id)" [attr.aria-label]="'Delete ' + trip.destination + ' trip'">Delete</button>
+            </div>
+          }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</main>

@@ -1,0 +1,87 @@
+<main id="main-content" tabindex="-1" class="plan-shell">
+  <section class="plan-intro" aria-labelledby="plan-title">
+    <p class="coordinate-label">U.S. trips · 1 to 3 days</p>
+    <h1 id="plan-title" tabindex="-1">A trip that moves<br><em>at your pace.</em></h1>
+    <p class="lede">Pick a city, tell us what you like, and choose how full each day should be. RouteNest drafts a day-by-day plan with meals, sights, and the forecast. Anything you don't want, you can cut.</p>
+
+    <div class="sample-teaser">
+      <app-place-visual name="Pike Place Market" destination="Seattle, Washington" />
+      <div class="sample-teaser-copy">
+        <span class="sample-teaser-kicker">Sample trip</span>
+        <button type="button" class="sample-teaser-button" (click)="loadSample()">Three easy days in Seattle</button>
+        <span>Pike Place, Kerry Park, MoPOP and six more stops. Nothing to fill in.</span>
+      </div>
+      <span class="sample-teaser-arrow" aria-hidden="true">→</span>
+    </div>
+  </section>
+
+  <section class="planner-card" aria-labelledby="planner-heading">
+    <div class="planner-heading"><p class="eyebrow">New trip</p><h2 id="planner-heading">Plan your trip</h2></div>
+
+    @if (hasErrors || apiError) {
+      <div class="error-summary" id="error-summary" tabindex="-1" role="alert" aria-labelledby="error-title">
+        <h3 id="error-title">A few things to fix</h3>
+        @if (apiError) {
+          <p>{{ apiError.message }}</p>
+          @if (apiError.retryable) { <button type="button" class="text-button" (click)="submit()" [disabled]="loading">Try again</button> }
+        } @else {
+          <ul>
+            @if (form.controls.destination.invalid) { <li><a href="#destination" (click)="focusField('destination', $event)">{{ destinationError }}</a></li> }
+            @if (form.controls.startDate.invalid) { <li><a href="#startDate" (click)="focusField('startDate', $event)">{{ startDateError }}</a></li> }
+            @if (noStyleSelected) { <li><a href="#styles-group" (click)="focusField('styles-group', $event)">Choose at least one trip style.</a></li> }
+          </ul>
+        }
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field full">
+        <label for="destination">Where are you going?</label>
+        <input id="destination" formControlName="destination" autocomplete="address-level2" maxlength="100" placeholder="Seattle, Washington"
+          [attr.aria-invalid]="submitted && form.controls.destination.invalid"
+          [attr.aria-describedby]="submitted && destinationError ? 'destination-error destination-hint' : 'destination-hint'" />
+        @if (submitted && destinationError) { <small class="field-error" id="destination-error">{{ destinationError }}</small> }
+        <small id="destination-hint">Works best for U.S. cities and regions.</small>
+      </div>
+
+      <div class="field-grid three">
+        <div class="field">
+          <label for="startDate">Start date</label>
+          <input id="startDate" type="date" formControlName="startDate" [min]="minDate"
+            [attr.aria-invalid]="submitted && form.controls.startDate.invalid"
+            [attr.aria-describedby]="submitted && startDateError ? 'startDate-error' : null" />
+          @if (submitted && startDateError) { <small class="field-error" id="startDate-error">{{ startDateError }}</small> }
+        </div>
+        <div class="field"><label for="days">Trip length</label><select id="days" formControlName="days"><option [ngValue]="1">1 day</option><option [ngValue]="2">2 days</option><option [ngValue]="3">3 days</option></select></div>
+        <div class="field"><label for="budget">Budget</label><select id="budget" formControlName="budgetLevel"><option value="low">Value</option><option value="medium">Comfort</option><option value="high">Treat yourself</option></select></div>
+      </div>
+
+      <fieldset id="styles-group" formGroupName="styles" tabindex="-1" [attr.aria-describedby]="noStyleSelected && submitted ? 'styles-error' : null">
+        <legend>What are you into?</legend>
+        <div class="choice-grid">
+          @for (option of styleOptions; track option.value) {
+            <label class="choice"><input type="checkbox" [formControlName]="option.value" /><span>{{ option.label }}</span></label>
+          }
+        </div>
+        @if (noStyleSelected && submitted) { <small class="field-error" id="styles-error">Choose at least one.</small> }
+      </fieldset>
+
+      <div class="field-grid two">
+        <fieldset class="segmented"><legend>Daily pace</legend>
+          <div class="segment-options">
+            @for (item of [['light','Light'],['moderate','Moderate'],['active','Active']]; track item[0]) {
+              <label><input type="radio" formControlName="pace" [value]="item[0]" /><span>{{ item[1] }}</span></label>
+            }
+          </div><small>Light is up to 3 stops a day. Active is up to 5.</small>
+        </fieldset>
+        <div class="field"><label for="transportation">Getting around</label><select id="transportation" formControlName="transportation"><option value="driving">Drive</option><option value="walking">Walk</option><option value="transit">Public transit</option></select><small>Sets the mode for your Google Maps directions.</small></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary-button" type="submit" [disabled]="loading">{{ loading ? 'Planning your trip…' : 'Plan my trip' }}</button>
+        <button class="secondary-button" type="button" (click)="loadSample()">See a sample trip</button>
+      </div>
+      <p class="form-note" aria-live="polite">{{ loading ? 'This can take up to 45 seconds.' : 'No sign-up. Trips you save stay in this browser.' }}</p>
+    </form>
+  </section>
+</main>

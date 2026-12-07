@@ -1,0 +1,84 @@
+<main id="main-content" tabindex="-1" class="page-shell">
+  @if (!trip) {
+    <div class="narrow-state">
+      <h1 tabindex="-1">Trip not found</h1>
+      <app-state-message title="Nothing here" message="It may have been cleared from this browser. Plan a new trip or open a saved one." kind="empty" />
+      <div class="center-actions"><a class="primary-button" routerLink="/plan">Plan a trip</a><a class="secondary-button" routerLink="/saved">Saved trips</a></div>
+    </div>
+  } @else {
+    <section class="itinerary-hero">
+      <div class="hero-copy">
+        <p class="hero-dates">{{ dateRange }}</p>
+        <h1 tabindex="-1">{{ trip.destination }}</h1>
+        <p class="summary">{{ trip.summary }}</p>
+        <dl class="hero-stats">
+          <div><dt>Days</dt><dd>{{ trip.days.length }}</dd></div>
+          <div><dt>Stops</dt><dd>{{ stopTotal }}</dd></div>
+          <div><dt>Activities</dt><dd>{{ totalCost | currency:'USD':'symbol':'1.0-0' }}</dd></div>
+        </dl>
+        <p class="hero-prefs">{{ paceLabel }} · {{ transportLabel }} · {{ budgetLabel }}</p>
+      </div>
+      <div class="hero-photo">
+        @if (coverStop; as cover) { <app-place-visual [name]="cover" [destination]="trip.destination" /> }
+      </div>
+    </section>
+
+    <div class="action-bar">
+      <a class="secondary-button" routerLink="/plan">New trip</a>
+      <button class="secondary-button" type="button" (click)="downloadCalendar()" [disabled]="!stopTotal">Add to calendar</button>
+      <button class="primary-button" type="button" (click)="save()">{{ trip.id === 'draft' ? 'Save this trip' : 'Save changes' }}</button>
+      <p class="save-status" role="status">
+        {{ savedMessage }}
+        @if (lastRemoved) { <button type="button" class="text-button" (click)="undoRemove()">Undo</button> }
+      </p>
+    </div>
+
+    @if (trip.days.length > 1) {
+      <nav class="day-jump" aria-label="Jump to a day">
+        @for (day of trip.days; track day.day) {
+          <a [href]="'#day-' + day.day" (click)="jumpToDay(day.day, $event)">
+            <b>Day {{ day.day }}</b><span>{{ day.date | date:'EEE, MMM d':'UTC' }}</span>
+          </a>
+        }
+      </nav>
+    }
+
+    <div class="overview-grid">
+      <app-weather-card [weather]="trip.weather" [loading]="weatherLoading" [errorMessage]="weatherError" />
+      <app-map-preview [destination]="trip.destination" [weather]="trip.weather" [errorMessage]="weatherError" />
+    </div>
+
+    <section class="lodging-panel" aria-labelledby="lodging-title">
+      <div class="section-heading compact"><div><p class="eyebrow">Hotels</p><h2 id="lodging-title">Where to stay</h2></div><small>Pick one and every day's map route starts and ends there.</small></div>
+      <div class="lodging-grid">
+        @for (lodging of trip.lodgingSuggestions; track lodging.name) {
+          <article [class.chosen]="trip.stayAt === lodging.name">
+            <app-place-visual [name]="lodging.name" [destination]="trip.destination" variant="lodging" />
+            <div class="lodging-copy">
+              <span class="cost-level" [attr.aria-label]="'Price level ' + lodging.costLevel">{{ lodging.costLevel }}</span>
+              <h3>{{ lodging.name }}</h3><p class="neighborhood">{{ lodging.neighborhood }}</p><p>{{ lodging.reason }}</p>
+              <div class="lodging-actions">
+                <button type="button" class="stay-button" [attr.aria-pressed]="trip.stayAt === lodging.name" (click)="toggleStay(lodging.name)">
+                  <span class="stay-check" aria-hidden="true">✓</span>Stay here<span class="sr-only"> at {{ lodging.name }}</span>
+                </button>
+                <a [href]="hotelUrl(lodging.name)" target="_blank" rel="noopener noreferrer">Check prices<span class="sr-only"> for {{ lodging.name }} (opens in a new tab)</span> ↗</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="days-section" aria-labelledby="route-title">
+      <div class="section-heading"><div><p class="eyebrow">Itinerary</p><h2 id="route-title">Day by day</h2></div><p>Move stops around or drop the ones you don't want. Costs and map links update right away.</p></div>
+      @for (day of trip.days; track day.day) {
+        <app-trip-day [day]="day" [destination]="trip.destination" [transportation]="trip.preferences.transportation" [stayAt]="trip.stayAt"
+          [weather]="weatherFor(day.date)" [dayNumbers]="dayNumbers" (removeStop)="removeStop($event)" (moveStop)="moveStop($event)" />
+      }
+    </section>
+
+    <app-trip-budget [trip]="trip" (budgetChange)="updateBudget($event)" />
+
+    <app-resource-links [trip]="trip" />
+  }
+</main>
